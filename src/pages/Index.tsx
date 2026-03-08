@@ -35,7 +35,7 @@ const Index = () => {
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-hidden">
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
-        <img src={avcivipLogo} alt="Avcıvip Kurye" className="h-10 object-contain" />
+        <img src={avcivipLogo} alt="Avcıvip Kurye" className="h-14 object-contain" />
         <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
         </button>
