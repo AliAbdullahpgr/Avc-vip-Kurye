@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import HomePage from "@/app/page";
@@ -11,16 +11,29 @@ import { SITE } from "@/lib/site";
 describe("SEO marketing surfaces", () => {
   beforeEach(() => {
     vi.restoreAllMocks();
+    window.localStorage.clear();
   });
 
-  it("renders the restored splash screen and exits to the original home design", () => {
+  it("renders the actual homepage content on a first visit", () => {
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /Hizli Siparis/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Istanbul ici hizli kurye/i })).toBeInTheDocument();
+    expect(screen.getByText(/Musterilerimiz Ne Diyor/i)).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { level: 1, name: /Hizli Siparis/i })).not.toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: /Atla/i }));
+  it("shows the splash screen for returning visitors and lets them dismiss it", async () => {
+    window.localStorage.setItem("avcivip-home-visited", "1");
 
-    expect(screen.getByRole("heading", { level: 1, name: /Avcivip/i })).toBeInTheDocument();
+    render(<HomePage />);
+
+    await waitFor(() => {
+      expect(screen.getByRole("heading", { level: 1, name: /Hizli Siparis/i })).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /^Atla/ }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /Istanbul ici hizli kurye/i })).toBeInTheDocument();
     expect(screen.getByText(/Musterilerimiz Ne Diyor/i)).toBeInTheDocument();
   });
 

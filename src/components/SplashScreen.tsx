@@ -5,6 +5,7 @@ import { Clock, Package } from "lucide-react";
 
 const slides = [
   {
+    backdropClass: "bg-background",
     render: (fadeIn: boolean) => (
       <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-background transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
         <div className="absolute -right-20 -top-20 h-72 w-72 rounded-full bg-primary" />
@@ -25,6 +26,7 @@ const slides = [
     ),
   },
   {
+    backdropClass: "bg-primary",
     render: (fadeIn: boolean) => (
       <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-primary transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
         <div className="absolute left-[-40px] top-[-40px] h-48 w-48 rounded-full bg-primary-foreground/10" />
@@ -43,6 +45,7 @@ const slides = [
     ),
   },
   {
+    backdropClass: "bg-card",
     render: (fadeIn: boolean) => (
       <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-card transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
         <div className="absolute bottom-[-30px] right-[-30px] h-40 w-40 rounded-full bg-primary/20" />
@@ -59,6 +62,7 @@ const slides = [
     ),
   },
   {
+    backdropClass: "bg-accent",
     render: (fadeIn: boolean) => (
       <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-accent transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
         <div className="absolute right-[-50px] top-[-50px] h-52 w-52 rounded-full bg-primary/15" />
@@ -116,6 +120,7 @@ const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
 
   return (
     <>
+      <div className={`fixed inset-0 z-40 ${slides[current].backdropClass}`} />
       {slides[current].render(fadeIn)}
       <div className="fixed bottom-10 left-0 right-0 z-[60] flex items-center justify-between px-8">
         <div className="flex gap-2">

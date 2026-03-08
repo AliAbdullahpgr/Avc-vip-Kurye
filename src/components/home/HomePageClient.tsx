@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { type ComponentType, useCallback, useState } from "react";
+import Link from "next/link";
+import { type ComponentType, useCallback, useEffect, useState } from "react";
 import {
   CheckCircle,
   ChevronRight,
@@ -26,6 +27,7 @@ import SplashScreen from "@/components/SplashScreen";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import { LeadLink } from "@/components/marketing/LeadLink";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { homeSeoFaqs, homeSeoHeading, homeSeoIntro, homeSeoLinks } from "@/lib/home-seo-content";
 import { toast } from "@/components/ui/use-toast";
 import { SITE } from "@/lib/site";
 
@@ -99,37 +101,6 @@ const reviews = [
   },
 ];
 
-const faqs = [
-  {
-    q: "Hangi bolgelere teslimat yapiyorsunuz?",
-    a: "Istanbul'un Avrupa ve Anadolu yakasindaki tum ilcelerine moto kurye hizmeti sunuyoruz. Bunun yani sira Turkiye genelinde sehirler arasi kargo gonderim hizmeti de mevcuttur. Detayli bolge bilgisi icin WhatsApp uzerinden bize ulasabilirsiniz.",
-  },
-  {
-    q: "Teslimat suresi ne kadar?",
-    a: "Istanbul ici standart teslimatlar ortalama 1-3 saat arasinda gerceklestirilir. Acil kurye hizmetimizde ise 1 saat icinde teslim garantisi sunuyoruz. Sehirler arasi kargo gonderimleri ise genellikle 1-3 is gunu icinde tamamlanir.",
-  },
-  {
-    q: "Odeme nasil yapilir?",
-    a: "Nakit, havale/EFT, kapida odeme ve online odeme secenekleri mevcuttur. Kurumsal musterilerimiz icin aylik fatura kesimi ve cari hesap imkani da sunuyoruz. Odeme detaylari icin bizimle iletisime gecebilirsiniz.",
-  },
-  {
-    q: "Sigorta kapsami nedir?",
-    a: "Tum gonderileriniz tasima sigortasi kapsaminda guvence altindadir. Kirilacak, degerli veya hassas esyalariniz icin ek sigorta secenekleri de mevcuttur. Olasi bir hasar durumunda tam tazminat garantisi veriyoruz.",
-  },
-  {
-    q: "Kurumsal hizmetleriniz var mi?",
-    a: "Evet, kurumsal firmalar icin ozel anlasmali kurye ve kargo hizmetleri sunuyoruz. Duzenli gonderimleriniz icin indirimli fiyatlar, oncelikli kurye atamasi ve aylik faturalama gibi avantajlardan yararlanabilirsiniz.",
-  },
-  {
-    q: "Gonderimi nasil takip edebilirim?",
-    a: "Gonderinizi WhatsApp uzerinden anlik olarak takip edebilirsiniz. Kuryemiz yola ciktiginda ve teslimat gerceklestiginde otomatik bildirim alirsiniz. Ayrica dilediginiz zaman musteri hizmetlerimizi arayarak gonderinizin durumunu ogrenebilirsiniz.",
-  },
-  {
-    q: "Hafta sonu ve resmi tatillerde hizmet veriyor musunuz?",
-    a: "Evet, 7 gun 24 saat kesintisiz hizmet veriyoruz. Hafta sonlari, resmi tatiller ve bayram gunlerinde de kurye ve kargo hizmetlerimiz aktiftir. Acil gonderileriniz icin her zaman yaninizdayiz.",
-  },
-];
-
 const quickActions: QuickAction[] = [
   { href: SITE.telLink, icon: Phone, kind: "link", label: "Ara" },
   { href: SITE.whatsappLink, icon: WhatsAppActionIcon, kind: "link", label: "Mesaj" },
@@ -137,12 +108,25 @@ const quickActions: QuickAction[] = [
   { icon: Share2, kind: "button", label: "Paylas" },
 ];
 
+const splashStorageKey = "avcivip-home-visited";
+
 export function HomePageClient() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [showSplash, setShowSplash] = useState(true);
+  const [showSplash, setShowSplash] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   const handleSplashFinish = useCallback(() => setShowSplash(false), []);
+
+  useEffect(() => {
+    const hasVisited = window.localStorage.getItem(splashStorageKey) === "1";
+
+    if (hasVisited) {
+      setShowSplash(true);
+      return;
+    }
+
+    window.localStorage.setItem(splashStorageKey, "1");
+  }, []);
 
   const handleShare = useCallback(async () => {
     const shareData = {
@@ -184,13 +168,11 @@ export function HomePageClient() {
     }
   }, []);
 
-  if (showSplash) {
-    return <SplashScreen onFinish={handleSplashFinish} />;
-  }
-
   return (
-    <div className="relative mx-auto min-h-screen w-full max-w-md overflow-x-hidden bg-background">
-      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/50 bg-background/95 px-5 py-2.5 backdrop-blur-sm">
+    <>
+      <div className="relative mx-auto min-h-screen w-full max-w-md overflow-x-hidden bg-background">
+        <h1 className="sr-only">{homeSeoHeading}</h1>
+        <header className="sticky top-0 z-20 flex items-center justify-between border-b border-border/50 bg-background/95 px-5 py-2.5 backdrop-blur-sm">
         <Image
           alt="Avcivip Kurye"
           className="h-12 w-auto object-contain"
@@ -240,42 +222,46 @@ export function HomePageClient() {
             </div>
           </SheetContent>
         </Sheet>
-      </header>
+        </header>
 
-      <section className="px-5 pb-5 pt-2">
-        <div className="relative h-72 overflow-hidden rounded-2xl">
-          <Image alt="Motorlu kurye hizmeti" className="h-full w-full object-cover" fill priority sizes="(max-width: 768px) 100vw, 420px" src={heroBg} />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-5">
-            <div className="mb-2 flex items-center gap-2">
-              <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary">Su anda acik</span>
+        <section className="px-5 pb-5 pt-2">
+          <div className="relative h-72 overflow-hidden rounded-2xl">
+            <Image alt="Motorlu kurye hizmeti" className="h-full w-full object-cover" fill priority sizes="(max-width: 768px) 100vw, 420px" src={heroBg} />
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
+            <div className="absolute bottom-0 left-0 right-0 p-5">
+              <div className="mb-2 flex items-center gap-2">
+                <div className="h-2 w-2 animate-pulse rounded-full bg-primary" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-primary">Su anda acik</span>
+              </div>
+              <p className="text-2xl font-bold leading-tight text-background">
+                Avcivip
+                <br />
+                Kurye
+              </p>
             </div>
-            <h1 className="text-2xl font-bold leading-tight text-background">
-              Avcivip
-              <br />
-              Kurye
-            </h1>
+          </div>
+        </section>
+
+        <div className="flex items-center gap-3 px-5 pb-4">
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <MapPin className="h-3.5 w-3.5 text-foreground" />
+            <span>Istanbul</span>
+          </div>
+          <div className="h-1 w-1 rounded-full bg-border" />
+          <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Clock className="h-3.5 w-3.5 text-foreground" />
+            <span>24 saat acik</span>
+          </div>
+          <div className="h-1 w-1 rounded-full bg-border" />
+          <div className="flex items-center gap-1 text-xs text-muted-foreground">
+            <CheckCircle className="h-3.5 w-3.5 text-foreground" />
+            <span>Onayli</span>
           </div>
         </div>
-      </section>
 
-      <div className="flex items-center gap-3 px-5 pb-4">
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <MapPin className="h-3.5 w-3.5 text-foreground" />
-          <span>Istanbul</span>
-        </div>
-        <div className="h-1 w-1 rounded-full bg-border" />
-        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <Clock className="h-3.5 w-3.5 text-foreground" />
-          <span>24 saat acik</span>
-        </div>
-        <div className="h-1 w-1 rounded-full bg-border" />
-        <div className="flex items-center gap-1 text-xs text-muted-foreground">
-          <CheckCircle className="h-3.5 w-3.5 text-foreground" />
-          <span>Onayli</span>
-        </div>
-      </div>
+        <section className="px-5 pb-5">
+          <p className="text-sm leading-relaxed text-muted-foreground">{homeSeoIntro}</p>
+        </section>
 
       <section className="px-5 pb-8">
         <div className="grid grid-cols-4 gap-2.5">
@@ -334,10 +320,10 @@ export function HomePageClient() {
         </div>
       </section>
 
-      <section className="px-5 pb-8" id="services">
+        <section className="px-5 pb-8" id="services">
         <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Hizmetler</p>
         <h2 className="mb-4 text-lg font-bold text-foreground">Neler Sunuyoruz?</h2>
-        <div className="grid grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 gap-3">
           {services.map(({ icon: Icon, title, desc }) => (
             <div className="rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/30" key={title}>
               <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-secondary">
@@ -347,8 +333,19 @@ export function HomePageClient() {
               <p className="text-sm leading-relaxed text-muted-foreground">{desc}</p>
             </div>
           ))}
-        </div>
-      </section>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {homeSeoLinks.map((link) => (
+              <Link
+                className="rounded-full border border-border bg-background px-3 py-1.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/40"
+                href={link.href}
+                key={link.href}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+        </section>
 
       <section className="px-5 pb-8">
         <LeadLink
@@ -411,7 +408,7 @@ export function HomePageClient() {
         <p className="mb-1 text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">SSS</p>
         <h2 className="mb-4 text-lg font-bold text-foreground">Sik Sorulan Sorular</h2>
         <div className="space-y-2">
-          {faqs.map(({ q, a }, index) => {
+          {homeSeoFaqs.map(({ question, answer }, index) => {
             const isOpen = openFaq === index;
             const panelId = `faq-panel-${index}`;
 
@@ -420,19 +417,21 @@ export function HomePageClient() {
                 aria-controls={panelId}
                 aria-expanded={isOpen}
                 className="w-full overflow-hidden rounded-2xl border border-border bg-card text-left transition-colors hover:border-primary/30"
-                key={q}
+                key={question}
                 onClick={() => setOpenFaq(isOpen ? null : index)}
                 type="button"
               >
                 <div className="flex items-center justify-between p-4">
-                  <p className="pr-4 text-sm font-medium text-foreground">{q}</p>
+                  <p className="pr-4 text-sm font-medium text-foreground">{question}</p>
                   <ChevronRight className={`h-4 w-4 flex-shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-90" : ""}`} />
                 </div>
-                {isOpen && (
-                  <div className="px-4 pb-4" id={panelId}>
-                    <p className="text-xs leading-relaxed text-muted-foreground">{a}</p>
+                <div className={`grid transition-all duration-300 ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`} id={panelId}>
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="px-4 pb-4">
+                      <p className="text-xs leading-relaxed text-muted-foreground">{answer}</p>
+                    </div>
                   </div>
-                )}
+                </div>
               </button>
             );
           })}
@@ -474,19 +473,22 @@ export function HomePageClient() {
           <p className="text-[11px] text-muted-foreground">© 2025 Avcivip Kurye. Tum haklari saklidir.</p>
           <p className="mt-1 text-[10px] text-muted-foreground/50">Istanbul, Turkiye</p>
         </div>
-      </footer>
+        </footer>
 
-      <LeadLink
-        aria-label="WhatsApp ile iletisime gec"
-        className="fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-xl transition-all hover:scale-105 hover:shadow-2xl"
-        eventLocation="home_floating_whatsapp"
-        eventName="click_whatsapp"
-        href={SITE.whatsappLink}
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-      </LeadLink>
-    </div>
+        <LeadLink
+          aria-label="WhatsApp ile iletisime gec"
+          className="fixed bottom-6 right-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#25D366] text-white shadow-xl transition-all hover:scale-105 hover:shadow-2xl"
+          eventLocation="home_floating_whatsapp"
+          eventName="click_whatsapp"
+          href={SITE.whatsappLink}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <WhatsAppIcon className="h-7 w-7" />
+        </LeadLink>
+      </div>
+
+      {showSplash ? <SplashScreen onFinish={handleSplashFinish} /> : null}
+    </>
   );
 }
