@@ -29,7 +29,7 @@ const Index = () => {
           alt="Motorlu kurye hizmeti"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/60 via-primary/30 to-background" />
+        <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background" />
 
         {/* Badge */}
         <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-10">
