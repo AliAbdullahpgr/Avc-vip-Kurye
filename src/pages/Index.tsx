@@ -1,5 +1,6 @@
 import { useState, useCallback } from "react";
-import { Phone, MessageCircle, Package, Share2, Menu, CheckCircle, MessageSquare, MapPin, Clock, Star, ChevronRight } from "lucide-react";
+import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, ChevronRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
 import SplashScreen from "@/components/SplashScreen";
