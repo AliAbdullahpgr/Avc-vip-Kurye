@@ -1,99 +1,120 @@
-import { useState, useEffect } from "react";
-import { Bike, Package, MapPin } from "lucide-react";
+import { useState, useEffect, useCallback } from "react";
+import { Bike, Package, MapPin, Clock } from "lucide-react";
 import logoBadge from "@/assets/logo-badge.png";
 
+const slides = [
+  {
+    bg: "bg-gradient-to-br from-[hsl(220,60%,25%)] to-[hsl(220,50%,12%)]",
+    accent: "bg-accent",
+    accentShape: "bg-accent/30",
+    icon: Bike,
+    tag: "Kurye Hizmeti",
+    title: "Hızlı Teslimat\nGüvenilir Kurye.",
+    subtitle: "Motorlu kurye ile dakikalar içinde.",
+  },
+  {
+    bg: "bg-gradient-to-br from-accent to-[hsl(155,60%,30%)]",
+    accent: "bg-white",
+    accentShape: "bg-white/20",
+    icon: Package,
+    tag: "Kargo",
+    title: "Kolay Sipariş\nHızlı Teslimat.",
+    subtitle: "Paketiniz güvende, her zaman.",
+  },
+  {
+    bg: "bg-gradient-to-br from-[hsl(200,80%,45%)] to-[hsl(210,70%,35%)]",
+    accent: "bg-[hsl(35,90%,55%)]",
+    accentShape: "bg-white/15",
+    icon: MapPin,
+    tag: "Canlı Takip",
+    title: "98%\nZamanında Teslimat",
+    subtitle: "Gerçek zamanlı konum takibi.",
+    isStats: true,
+  },
+  {
+    bg: "bg-gradient-to-br from-[hsl(30,85%,55%)] to-[hsl(25,80%,45%)]",
+    accent: "bg-white",
+    accentShape: "bg-white/20",
+    icon: Clock,
+    tag: "7/24 Açık",
+    title: "Her An\nHer Yere.",
+    subtitle: "Gece gündüz kesintisiz hizmet.",
+  },
+];
+
 const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
-  const [progress, setProgress] = useState(0);
-  const [phase, setPhase] = useState(0);
+  const [current, setCurrent] = useState(0);
+  const [fadeIn, setFadeIn] = useState(true);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setProgress((prev) => {
-        if (prev >= 100) {
-          clearInterval(interval);
-          return 100;
+    const totalSlides = slides.length;
+    let slideIndex = 0;
+
+    const advance = () => {
+      setFadeIn(false);
+      setTimeout(() => {
+        slideIndex++;
+        if (slideIndex >= totalSlides) {
+          onFinish();
+          return;
         }
-        return prev + 2;
-      });
-    }, 80);
-
-    const t1 = setTimeout(() => setPhase(1), 800);
-    const t2 = setTimeout(() => setPhase(2), 1600);
-    const t3 = setTimeout(() => setPhase(3), 2400);
-    const t4 = setTimeout(() => onFinish(), 4200);
-
-    return () => {
-      clearInterval(interval);
-      clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
-      clearTimeout(t4);
+        setCurrent(slideIndex);
+        setFadeIn(true);
+      }, 300);
     };
+
+    const interval = setInterval(advance, 1200);
+    return () => clearInterval(interval);
   }, [onFinish]);
 
+  const slide = slides[current];
+  const Icon = slide.icon;
+
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[hsl(220,50%,8%)] overflow-hidden">
-      {/* Background decorative shapes */}
-      <div className="absolute top-[-80px] left-[-80px] w-64 h-64 rounded-full bg-accent/20 blur-3xl animate-pulse" />
-      <div className="absolute bottom-[-60px] right-[-60px] w-48 h-48 rounded-full bg-[hsl(210,80%,50%)]/20 blur-3xl animate-pulse" />
-      <div className="absolute top-1/3 right-[-40px] w-32 h-32 rounded-full bg-[hsl(35,90%,55%)]/15 blur-2xl" />
+    <div className={`fixed inset-0 z-50 flex items-center justify-center transition-colors duration-500 ${slide.bg}`}>
+      {/* Decorative circle */}
+      <div className={`absolute top-[-60px] left-[-60px] w-56 h-56 rounded-full ${slide.accentShape} blur-xl`} />
+      <div className={`absolute bottom-[-40px] right-[-40px] w-40 h-40 rounded-full ${slide.accentShape} blur-xl`} />
 
-      {/* Logo */}
       <div
-        className={`transition-all duration-700 ease-out ${
-          phase >= 0 ? "opacity-100 scale-100" : "opacity-0 scale-75"
+        className={`flex flex-col items-center text-center px-8 transition-all duration-300 ${
+          fadeIn ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95"
         }`}
       >
-        <div className="w-28 h-28 rounded-3xl bg-accent/10 border-2 border-accent/30 flex items-center justify-center mb-8 shadow-[0_0_40px_hsl(145,65%,38%,0.2)]">
-          <img src={logoBadge} alt="MotoKurye" className="w-16 h-16 object-contain" />
+        {/* Tag */}
+        <span className={`inline-block px-4 py-1.5 rounded-full text-xs font-semibold mb-6 ${slide.accent} ${
+          slide.bg.includes("accent") ? "text-accent" : "text-white"
+        } ${slide.accent === "bg-white" ? "!text-foreground" : ""}`}>
+          {slide.tag}
+        </span>
+
+        {/* Icon */}
+        <div className={`w-20 h-20 rounded-3xl ${slide.accent}/20 flex items-center justify-center mb-8 backdrop-blur-sm border border-white/10`}>
+          <Icon className="w-10 h-10 text-white" strokeWidth={1.5} />
         </div>
-      </div>
 
-      {/* Brand name */}
-      <h1
-        className={`text-3xl font-bold text-white tracking-tight mb-2 transition-all duration-500 delay-300 ${
-          phase >= 0 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        }`}
-        style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-      >
-        Moto<span className="text-accent">Kurye</span>
-      </h1>
+        {/* Title */}
+        <h1
+          className="text-4xl font-bold text-white leading-tight mb-3 whitespace-pre-line"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        >
+          {slide.title}
+        </h1>
 
-      <p
-        className={`text-white/50 text-sm mb-12 transition-all duration-500 delay-500 ${
-          phase >= 0 ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"
-        }`}
-      >
-        Hızlı & Güvenilir Teslimat
-      </p>
+        {/* Subtitle */}
+        <p className="text-white/70 text-base">{slide.subtitle}</p>
 
-      {/* Animated feature cards */}
-      <div className="flex gap-4 mb-12">
-        {[
-          { icon: Bike, label: "Hızlı Kurye", color: "bg-accent", delay: phase >= 1 },
-          { icon: Package, label: "Güvenli Kargo", color: "bg-[hsl(210,80%,50%)]", delay: phase >= 2 },
-          { icon: MapPin, label: "Canlı Takip", color: "bg-[hsl(35,90%,55%)]", delay: phase >= 3 },
-        ].map(({ icon: Icon, label, color, delay }, i) => (
-          <div
-            key={i}
-            className={`flex flex-col items-center gap-2 transition-all duration-500 ${
-              delay ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-6 scale-90"
-            }`}
-          >
-            <div className={`w-14 h-14 rounded-2xl ${color} flex items-center justify-center shadow-lg`}>
-              <Icon className="w-6 h-6 text-white" strokeWidth={2} />
-            </div>
-            <span className="text-white/70 text-xs font-medium">{label}</span>
-          </div>
-        ))}
-      </div>
-
-      {/* Progress bar */}
-      <div className="w-48 h-1.5 rounded-full bg-white/10 overflow-hidden">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-accent to-[hsl(210,80%,50%)] transition-all duration-100 ease-linear"
-          style={{ width: `${progress}%` }}
-        />
+        {/* Dots */}
+        <div className="flex gap-2 mt-10">
+          {slides.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === current ? "w-8 bg-white" : "w-1.5 bg-white/30"
+              }`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
