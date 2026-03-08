@@ -18,10 +18,20 @@ const actions = [
 { icon: Share2, label: "Paylaş" }];
 
 
+const highlights = [
+  "İstanbul'un 39 ilçesinde aktif hizmet",
+  "148+ profesyonel kurye ağı",
+  "7/24 kesintisiz operasyon",
+  "Sigortalı teslimat garantisi",
+  "Kurumsal ve bireysel çözümler",
+];
+
 const stats = [
-{ value: "98%", label: "Zamanında", icon: Clock },
-{ value: "24/7", label: "Hizmet", icon: Star },
-{ value: "5K+", label: "Teslimat", icon: Package }];
+  { value: "39", label: "İLÇE KAPSAMA", icon: MapPin, accent: true },
+  { value: "148+", label: "AKTİF KURYE", icon: Users, accent: false },
+  { value: "24/7", label: "KESİNTİSİZ", icon: Clock, accent: false },
+  { value: "7+", label: "YIL TECRÜBE", icon: TrendingUp, accent: true },
+];
 
 
 const services = [
