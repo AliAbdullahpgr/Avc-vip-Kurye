@@ -269,18 +269,19 @@ const Index = () => {
 
       {/* 11. Contact CTA */}
       <section className="px-5 pb-8">
-        <div className="bg-foreground rounded-2xl p-5 text-center">
-          <MessageCircle className="w-8 h-8 text-primary mx-auto mb-3" />
-          <p className="text-base font-bold text-background mb-1">Bize Ulaşın</p>
-          <p className="text-xs text-background/60 mb-4">Sorularınız için 7/24 hizmetinizdeyiz</p>
-          <div className="flex gap-2.5">
-            <a href={TEL_LINK} className="flex-1 py-3 rounded-xl bg-background text-foreground text-sm font-semibold text-center hover:bg-background/90 transition-colors flex items-center justify-center gap-2">
-              <Phone className="w-4 h-4" />
-              Ara
+        <div className="bg-primary rounded-2xl p-8 text-center">
+          <h2 className="text-2xl font-bold text-primary-foreground mb-2">Hemen Kurye Çağırın!</h2>
+          <p className="text-sm text-primary-foreground/60 mb-6">
+            İstanbul'un neresinde olursanız olun, kuryemiz kapınıza gelsin.
+          </p>
+          <div className="space-y-3">
+            <a href={TEL_LINK} className="flex items-center justify-center gap-2.5 w-full py-4 rounded-full bg-foreground text-background text-sm font-bold hover:opacity-90 transition-opacity">
+              <Phone className="w-5 h-5" />
+              0530 922 34 24
             </a>
-            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex-1 py-3 rounded-xl bg-primary text-primary-foreground text-sm font-semibold text-center hover:bg-primary/90 transition-colors flex items-center justify-center gap-2">
-              <WhatsAppIcon className="w-4 h-4" />
-              WhatsApp
+            <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2.5 w-full py-4 rounded-full bg-background text-foreground text-sm font-bold border border-border hover:border-foreground/30 transition-colors">
+              <WhatsAppIcon className="w-5 h-5" />
+              WhatsApp'tan Yaz
             </a>
           </div>
         </div>
