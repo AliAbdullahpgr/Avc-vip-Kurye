@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import ProcessTimeline from "@/components/ProcessTimeline";
-import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, ChevronRight, Shield, Zap, Truck, MessageCircle, ArrowRight, Users, TrendingUp } from "lucide-react";
+import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, ChevronRight, Shield, Zap, Truck, Users, TrendingUp } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
@@ -18,13 +18,6 @@ const actions = [
 { icon: Share2, label: "Paylaş" }];
 
 
-const highlights = [
-  "İstanbul'un 39 ilçesinde aktif hizmet",
-  "148+ profesyonel kurye ağı",
-  "7/24 kesintisiz operasyon",
-  "Sigortalı teslimat garantisi",
-  "Kurumsal ve bireysel çözümler",
-];
 
 const stats = [
   { value: "39", label: "İLÇE KAPSAMA", icon: MapPin, accent: true },
@@ -155,26 +148,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 5. About Section */}
-      <section className="px-5 pb-8">
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hakkımızda</p>
-        <h2 className="text-lg font-bold text-foreground mb-2">
-          İstanbul Kurye'de Güvenilir İsim: <span className="text-primary">Avcıvip Kurye</span>
-        </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-          Yıllardır İstanbul'un kurye sektöründe hizmet veren Avcıvip Kurye, profesyonel ekibiyle motor kurye, arabalı kurye, eczane kurye ve daha birçok özel hizmet sunmaktadır.
-        </p>
-        <div className="space-y-3">
-          {highlights.map((item) => (
-            <div key={item} className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-3.5 h-3.5 text-primary-foreground" strokeWidth={2.5} />
-              </div>
-              <span className="text-sm text-foreground">{item}</span>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* 6. Services */}
       <section className="px-5 pb-8">
