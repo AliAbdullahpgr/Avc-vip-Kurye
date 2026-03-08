@@ -197,8 +197,8 @@ const Index = () => {
           {reviews.map(({ name, text, rating }) =>
           <div key={name} className="bg-card rounded-2xl p-4 border border-border">
               <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-xs font-bold text-primary">{name[0]}</span>
+                <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
+                  <span className="text-xs font-bold text-background">{name[0]}</span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{name}</p>
