@@ -1,12 +1,13 @@
 import { useState, useCallback } from "react";
-import { Phone, MessageCircle, Package, Share2, Menu, CheckCircle, MessageSquare, MapPin, Clock, Star, ChevronRight } from "lucide-react";
+import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, ChevronRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
 import SplashScreen from "@/components/SplashScreen";
 
 const actions = [
 { icon: Phone, label: "Ara" },
-{ icon: MessageCircle, label: "Mesaj" },
+{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj" },
 { icon: Package, label: "Kargo" },
 { icon: Share2, label: "Paylaş" }];
 
@@ -92,7 +93,7 @@ const Index = () => {
             key={label}
             className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
             
-              <div className="w-11 h-11 rounded-xl bg-card text-foreground flex items-center justify-center">
+              <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
               <span className="text-[11px] font-medium text-foreground">{label}</span>
@@ -134,9 +135,9 @@ const Index = () => {
         </button>
       </div>
 
-      {/* WhatsApp FAB — dark button, lime not overused */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-accent text-accent-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
-        <MessageSquare className="w-6 h-6" />
+      {/* WhatsApp FAB */}
+      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
+        <WhatsAppIcon className="w-7 h-7" />
       </button>
     </div>);
 
