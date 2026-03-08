@@ -72,7 +72,7 @@ const Index = () => {
 
       {/* 1. Hero Card */}
       <section className="px-5 pt-4 pb-5">
-        <div className="relative h-52 rounded-2xl overflow-hidden">
+        <div className="relative h-72 rounded-2xl overflow-hidden">
           <img src={heroBg} alt="Motorlu kurye hizmeti" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5">
