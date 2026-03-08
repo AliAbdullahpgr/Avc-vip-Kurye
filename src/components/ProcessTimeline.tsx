@@ -39,6 +39,7 @@ const ProcessTimeline = () => {
 
   return (
     <div className="px-5 pb-8" ref={containerRef}>
+      <div className="bg-card rounded-2xl border border-border p-5">
       <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">
         Süreç
       </p>
@@ -116,6 +117,7 @@ const ProcessTimeline = () => {
 
           })}
         </div>
+      </div>
       </div>
     </div>);
 
