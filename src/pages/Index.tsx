@@ -155,14 +155,14 @@ const Index = () => {
       {/* Services Section */}
       <div className="px-5 pb-6">
         <h2 className="text-lg font-bold text-foreground mb-4">Hizmetlerimiz</h2>
-        <div className="grid grid-cols-2 gap-2.5">
+        <div className="grid grid-cols-1 gap-3">
           {services.map(({ icon: Icon, title, desc }) =>
-          <div key={title} className="bg-card rounded-2xl p-4 border border-border hover:border-primary/30 transition-colors">
-              <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
-                <Icon className="w-5 h-5 text-primary" strokeWidth={1.8} />
+          <div key={title} className="bg-card rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
+              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <Icon className="w-6 h-6 text-primary" strokeWidth={1.8} />
               </div>
-              <p className="text-sm font-semibold text-foreground mb-1">{title}</p>
-              <p className="text-[11px] text-muted-foreground leading-relaxed">{desc}</p>
+              <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
             </div>
           )}
         </div>
