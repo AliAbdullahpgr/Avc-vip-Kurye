@@ -58,7 +58,7 @@ const Index = () => {
               key={label}
               className="flex flex-col items-center gap-2 py-4 rounded-xl border border-border bg-card hover:border-accent/40 hover:bg-accent/5 transition-all"
             >
-              <Icon className="w-5 h-5 text-accent" strokeWidth={1.8} />
+              <Icon className="w-6 h-6 text-accent" strokeWidth={1.8} />
               <span className="text-xs font-medium text-foreground">{label}</span>
             </button>
           ))}
