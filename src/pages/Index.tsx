@@ -31,16 +31,19 @@ const services = [
 
 
 const reviews = [
-{ name: "Ahmet Y.", text: "Çok hızlı ve güvenilir. Her zaman zamanında teslim ediyorlar.", rating: 5 },
-{ name: "Elif K.", text: "Kargolarım her zaman sağlam ulaşıyor. Teşekkürler!", rating: 5 },
-{ name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Tavsiye ederim.", rating: 5 }];
+{ name: "Ahmet Y.", text: "Çok hızlı ve güvenilir bir hizmet sunuyorlar. Siparişimi verdikten sadece 45 dakika sonra kuryem kapıdaydı. Paketim de özenle sarılmıştı, hiçbir hasar yoktu. Her zaman zamanında teslim ediyorlar, kesinlikle tavsiye ederim.", rating: 5 },
+{ name: "Elif K.", text: "Kargolarım her zaman sağlam ve eksiksiz ulaşıyor. Özellikle kırılacak eşyalarımı bile güvenle teslim ettiler. Müşteri hizmetleri de çok ilgili, her aradığımda anında yardımcı oluyorlar. Teşekkürler Avcıvip!", rating: 5 },
+{ name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Gece geç saatte acil bir kargom vardı, hemen ilgilendiler ve sabaha kalmadan teslim ettiler. Fiyatları da gayet makul. İstanbul'da kurye arayan herkese gönül rahatlığıyla tavsiye ederim.", rating: 5 }];
 
 
 const faqs = [
-{ q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "İstanbul'un tüm ilçelerine ve şehirler arası kargo hizmeti sunuyoruz." },
-{ q: "Teslimat süresi ne kadar?", a: "İstanbul içi teslimatlar ortalama 1-3 saat, acil kuryede 1 saat içinde teslim edilir." },
-{ q: "Ödeme nasıl yapılır?", a: "Nakit, havale/EFT ve kapıda ödeme seçenekleri mevcuttur." },
-{ q: "Sigorta kapsamı nedir?", a: "Tüm gönderileriniz taşıma sigortası kapsamında güvence altındadır." }];
+{ q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "İstanbul'un Avrupa ve Anadolu yakasındaki tüm ilçelerine moto kurye hizmeti sunuyoruz. Bunun yanı sıra Türkiye genelinde şehirler arası kargo gönderim hizmeti de mevcuttur. Detaylı bölge bilgisi için WhatsApp üzerinden bize ulaşabilirsiniz." },
+{ q: "Teslimat süresi ne kadar?", a: "İstanbul içi standart teslimatlar ortalama 1-3 saat arasında gerçekleştirilir. Acil kurye hizmetimizde ise 1 saat içinde teslim garantisi sunuyoruz. Şehirler arası kargo gönderimleri ise genellikle 1-3 iş günü içinde tamamlanır." },
+{ q: "Ödeme nasıl yapılır?", a: "Nakit, havale/EFT, kapıda ödeme ve online ödeme seçenekleri mevcuttur. Kurumsal müşterilerimiz için aylık fatura kesimi ve cari hesap imkanı da sunuyoruz. Ödeme detayları için bizimle iletişime geçebilirsiniz." },
+{ q: "Sigorta kapsamı nedir?", a: "Tüm gönderileriniz taşıma sigortası kapsamında güvence altındadır. Kırılacak, değerli veya hassas eşyalarınız için ek sigorta seçenekleri de mevcuttur. Olası bir hasar durumunda tam tazminat garantisi veriyoruz." },
+{ q: "Kurumsal hizmetleriniz var mı?", a: "Evet, kurumsal firmalar için özel anlaşmalı kurye ve kargo hizmetleri sunuyoruz. Düzenli gönderimleriniz için indirimli fiyatlar, öncelikli kurye ataması ve aylık faturalama gibi avantajlardan yararlanabilirsiniz." },
+{ q: "Gönderimi nasıl takip edebilirim?", a: "Gönderinizi WhatsApp üzerinden anlık olarak takip edebilirsiniz. Kuryemiz yola çıktığında ve teslimat gerçekleştiğinde otomatik bildirim alırsınız. Ayrıca dilediğiniz zaman müşteri hizmetlerimizi arayarak gönderinizin durumunu öğrenebilirsiniz." },
+{ q: "Hafta sonu ve resmi tatillerde hizmet veriyor musunuz?", a: "Evet, 7 gün 24 saat kesintisiz hizmet veriyoruz. Hafta sonları, resmi tatiller ve bayram günlerinde de kurye ve kargo hizmetlerimiz aktiftir. Acil gönderileriniz için her zaman yanınızdayız." }];
 
 
 const Index = () => {
