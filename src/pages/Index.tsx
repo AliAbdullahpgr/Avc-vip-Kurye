@@ -134,7 +134,7 @@ const Index = () => {
       </section>
 
       {/* 4. Stats Grid — immediate social proof */}
-      <section className="px-5 pb-8">
+      <section className="px-5 py-8 bg-card">
         <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Rakamlarla</p>
         <h2 className="text-lg font-bold text-foreground mb-4">Bizi Tanıyın</h2>
         <div className="grid grid-cols-2 gap-3">
