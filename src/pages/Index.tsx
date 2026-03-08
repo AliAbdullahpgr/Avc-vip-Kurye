@@ -17,7 +17,7 @@ const Index = () => {
         <span className="text-accent font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
           MotoKurye
         </span>
-        <button className="text-primary-foreground/90 hover:text-primary-foreground transition-colors">
+        <button className="text-foreground/70 hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
         </button>
       </header>
