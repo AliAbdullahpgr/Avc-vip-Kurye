@@ -55,10 +55,10 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-hidden">
       {/* Top Bar */}
-      <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
-        <img alt="Avcıvip Kurye" className="h-14 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
-        <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
-          <Menu className="w-5 h-5" />
+      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-2 bg-background/80 backdrop-blur-md border-b border-border">
+        <img alt="Avcıvip Kurye" className="h-9 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
+        <button className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
+          <Menu className="w-4 h-4" />
         </button>
       </header>
 
