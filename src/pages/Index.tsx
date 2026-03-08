@@ -18,13 +18,6 @@ const actions = [
 { icon: Share2, label: "Paylaş" }];
 
 
-const highlights = [
-  "İstanbul'un 39 ilçesinde aktif hizmet",
-  "148+ profesyonel kurye ağı",
-  "7/24 kesintisiz operasyon",
-  "Sigortalı teslimat garantisi",
-  "Kurumsal ve bireysel çözümler",
-];
 
 const stats = [
   { value: "39", label: "İLÇE KAPSAMA", icon: MapPin, accent: true },
