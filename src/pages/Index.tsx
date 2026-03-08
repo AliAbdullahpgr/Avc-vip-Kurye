@@ -127,7 +127,7 @@ const Index = () => {
       <div className="px-5 pb-6">
         <div className="grid grid-cols-3 gap-2.5">
           {stats.map(({ value, label, icon: Icon }) =>
-          <div key={label} className="bg-card rounded-2xl p-4 text-center">
+          <div key={label} className="bg-background rounded-2xl p-4 text-center border border-border">
               <Icon className="w-5 h-5 text-foreground mx-auto mb-2" strokeWidth={1.5} />
               <p className="text-xl font-bold text-foreground">{value}</p>
               <p className="text-[11px] text-muted-foreground mt-0.5">{label}</p>
