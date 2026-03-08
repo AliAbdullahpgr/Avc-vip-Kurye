@@ -174,21 +174,24 @@ const Index = () => {
 
       {/* How It Works */}
       <div className="px-5 pb-6">
-        <h2 className="text-lg font-bold text-foreground mb-4">Nasıl Çalışır?</h2>
-        <div className="space-y-3">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Süreç</p>
+        <h2 className="text-lg font-bold text-foreground mb-5">4 Adımda <em>Teslimat</em></h2>
+        <div className="grid grid-cols-2 gap-3">
           {[
-          { step: "1", title: "WhatsApp'tan Yazın", desc: "Gönderinizin detaylarını iletin" },
-          { step: "2", title: "Kuryemiz Gelsin", desc: "En yakın kuryemiz adresinize gelir" },
-          { step: "3", title: "Teslim Edilsin", desc: "Gönderiniz güvenle yerine ulaşır" }].
-          map(({ step, title, desc }) =>
-          <div key={step} className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border">
-              <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center flex-shrink-0">
-                <span className="text-sm font-extrabold text-background">{step}</span>
+          { step: "01", icon: Phone, title: "Bizi Arayın", desc: "Telefon veya WhatsApp ile sipariş verin" },
+          { step: "02", icon: Package, title: "Paket Alımı", desc: "Kuryemiz adresinizden paketi alır" },
+          { step: "03", icon: Zap, title: "Hızlı Teslimat", desc: "En kısa rotayla teslim noktasına ulaşır" },
+          { step: "04", icon: CheckCircle, title: "Onay", desc: "Teslimat tamamlanır, anında bilgilendirilirsiniz" }].
+          map(({ step, icon: Icon, title, desc }) =>
+          <div key={step} className="relative text-center">
+              <div className="absolute -top-2 -left-1 w-6 h-6 rounded-full bg-foreground flex items-center justify-center z-10">
+                <span className="text-[9px] font-bold text-background">{step}</span>
               </div>
-              <div>
-                <p className="text-sm font-semibold text-foreground">{title}</p>
-                <p className="text-[11px] text-muted-foreground mt-0.5">{desc}</p>
+              <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-3">
+                <Icon className="w-7 h-7 text-primary-foreground" strokeWidth={1.8} />
               </div>
+              <p className="text-sm font-bold text-foreground mb-1">{title}</p>
+              <p className="text-[11px] text-muted-foreground leading-relaxed">{desc}</p>
             </div>
           )}
         </div>
