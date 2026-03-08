@@ -56,7 +56,7 @@ const Index = () => {
                   <span className="text-primary text-xs font-semibold uppercase tracking-wider">Şu anda açık</span>
                 </div>
                 <h1 className="text-2xl font-bold text-background leading-tight">
-                  MotoKurye<br />Express
+                  Avcıvip<br />Kurye
                 </h1>
               </div>
             </div>
