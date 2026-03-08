@@ -2,45 +2,42 @@ import { useState, useEffect } from "react";
 import { Bike, Package, MapPin, Clock } from "lucide-react";
 
 const slides = [
-  // Slide 1: Dark navy with green circle & orange shield — like the reference
+  // Slide 1: Dark navy with green circle & orange shield
   {
     render: (fadeIn: boolean) => (
-      <div className={`fixed inset-0 z-50 flex flex-col bg-gradient-to-br from-[hsl(220,60%,18%)] via-[hsl(220,55%,14%)] to-[hsl(220,50%,10%)] overflow-hidden transition-opacity duration-300 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
+      <div className={`fixed inset-0 z-50 flex flex-col bg-[hsl(220,55%,12%)] overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
         {/* Large green circle top-right */}
-        <div className="absolute top-[-80px] right-[-40px] w-72 h-72 rounded-full bg-[hsl(145,65%,45%)]" />
-        {/* Subtle blue overlay shape */}
-        <div className="absolute top-0 right-0 w-80 h-96 bg-[hsl(215,60%,30%)]/40 rounded-bl-[120px]" />
+        <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-[hsl(145,65%,45%)]" />
+        {/* Blue overlay shape */}
+        <div className="absolute top-0 right-0 w-64 h-80 bg-[hsl(215,50%,25%)]/50 rounded-bl-[100px]" />
 
-        {/* Bottom-right orange/amber shield shape */}
-        <div className="absolute bottom-12 right-4 w-28 h-36">
-          <div className="w-full h-full relative">
-            <div className="absolute inset-0 bg-[hsl(35,85%,55%)] rounded-t-3xl rounded-bl-3xl" />
-            <div className="absolute top-6 left-4 w-12 h-16 bg-[hsl(220,55%,14%)] rounded-t-2xl rounded-bl-2xl" />
+        {/* Bottom-right orange shield */}
+        <div className="absolute bottom-20 right-6 w-24 h-32">
+          <div className="w-full h-full bg-[hsl(35,85%,55%)] rounded-t-[28px] rounded-bl-[28px] relative">
+            <div className="absolute top-5 left-3.5 w-10 h-14 bg-[hsl(220,55%,12%)] rounded-t-[18px] rounded-bl-[18px]" />
           </div>
         </div>
 
-        {/* Content */}
-        <div className="flex-1 flex flex-col justify-end px-8 pb-20 relative z-10">
+        {/* Content — bottom-left aligned */}
+        <div className="flex-1 flex flex-col justify-end px-7 pb-24 relative z-10">
           {/* Tag */}
-          <span className="inline-block self-start px-4 py-1.5 rounded-full bg-[hsl(145,65%,45%)] text-white text-xs font-semibold mb-6">
+          <span className="inline-block self-start px-4 py-1.5 rounded-full bg-[hsl(145,65%,45%)] text-white text-[11px] font-bold tracking-wide uppercase mb-5">
             Kurye Hizmeti
           </span>
 
           {/* Title */}
           <h1
-            className="text-[32px] font-bold text-white leading-[1.2] mb-auto"
+            className="text-[28px] font-bold text-white leading-[1.25]"
             style={{ fontFamily: "'Space Grotesk', sans-serif" }}
           >
             Hızlı Sipariş<br />
-            Güvenilir Teslimat<br />
-            Hızlı Sipariş<br />
-            Güvenilir
+            Güvenilir Teslimat
           </h1>
         </div>
 
         {/* Bottom URL */}
-        <div className="absolute bottom-6 left-8 z-10">
-          <span className="text-white/40 text-xs">motokurye.com</span>
+        <div className="absolute bottom-5 left-7 z-10">
+          <span className="text-white/30 text-[11px]">motokurye.com</span>
         </div>
       </div>
     ),
