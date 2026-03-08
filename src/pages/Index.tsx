@@ -20,7 +20,7 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background max-w-md mx-auto relative">
+    <div className="min-h-screen bg-background w-full max-w-md mx-auto relative sm:max-w-md">
       {/* Top Bar */}
       <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4">
         <span className="text-accent font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
