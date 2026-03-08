@@ -13,12 +13,15 @@ describe("SEO marketing surfaces", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders the homepage marketing content without a splash gate", () => {
+  it("renders the restored splash screen and exits to the original home design", () => {
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: /İstanbul içi hızlı kurye ve moto kurye operasyonu/i })).toBeInTheDocument();
-    expect(screen.getByText(/İstanbul kurye hizmeti hakkında merak edilenler/i)).toBeInTheDocument();
-    expect(screen.getByText(/Avcıvip Kurye, İstanbul'un Avrupa ve Anadolu yakasındaki 39 ilçeye hizmet verir./i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Hizli Siparis/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /Atla/i }));
+
+    expect(screen.getByRole("heading", { level: 1, name: /Avcivip/i })).toBeInTheDocument();
+    expect(screen.getByText(/Musterilerimiz Ne Diyor/i)).toBeInTheDocument();
   });
 
   it("publishes robots and sitemap entries for the six phase-1 URLs", () => {
@@ -73,16 +76,16 @@ describe("SEO marketing surfaces", () => {
     });
 
     render(
-      <ShareButton shareText="İstanbul içi hızlı ve güvenilir kurye hizmeti." shareTitle={SITE.name}>
-        Sayfayı paylaş
+      <ShareButton shareText="Istanbul ici hizli ve guvenilir kurye hizmeti." shareTitle={SITE.name}>
+        Sayfayi Paylas
       </ShareButton>,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: /sayfayı paylaş/i }));
+    fireEvent.click(screen.getByRole("button", { name: /sayfayi paylas/i }));
 
     expect(share).toHaveBeenCalledWith(
       expect.objectContaining({
-        text: "İstanbul içi hızlı ve güvenilir kurye hizmeti.",
+        text: "Istanbul ici hizli ve guvenilir kurye hizmeti.",
         title: SITE.name,
       }),
     );

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 
+import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { FaqList } from "@/components/marketing/FaqList";
 import { JsonLd } from "@/components/marketing/JsonLd";
 import { LeadLink } from "@/components/marketing/LeadLink";
@@ -36,7 +37,7 @@ export const metadata = buildPageMetadata({
 
 export default function CoveragePage() {
   return (
-    <>
+    <MarketingShell>
       <JsonLd data={buildProfessionalServiceSchema("/hizmet-bolgeleri", metadata.description as string)} id="coverage-business-schema" />
       <JsonLd
         data={buildBreadcrumbSchema([
@@ -179,6 +180,6 @@ export default function CoveragePage() {
           </div>
         </div>
       </section>
-    </>
+    </MarketingShell>
   );
 }

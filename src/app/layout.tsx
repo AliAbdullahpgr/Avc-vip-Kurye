@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import "@/app/globals.css";
 import { Providers } from "@/app/providers";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
-import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { SITE } from "@/lib/site";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -66,7 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
   return (
     <html lang="tr">
       <body className={`${plusJakartaSans.variable} ${roboto.variable}`}>
-        <MarketingShell>{children}</MarketingShell>
+        {children}
         <Providers />
         <GoogleAnalytics />
       </body>

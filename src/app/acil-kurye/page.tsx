@@ -1,3 +1,4 @@
+import { MarketingShell } from "@/components/marketing/MarketingShell";
 import { ServicePageTemplate } from "@/components/marketing/ServicePageTemplate";
 import { buildPageMetadata } from "@/lib/seo";
 import { servicePageMap } from "@/lib/site";
@@ -15,5 +16,9 @@ export const metadata = buildPageMetadata({
 });
 
 export default function AcilKuryePage() {
-  return <ServicePageTemplate service={service} />;
+  return (
+    <MarketingShell>
+      <ServicePageTemplate service={service} />
+    </MarketingShell>
+  );
 }

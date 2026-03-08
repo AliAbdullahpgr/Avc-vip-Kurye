@@ -94,3 +94,14 @@
     font-family: var(--font-plus-jakarta-sans), var(--font-roboto), sans-serif;
   }
 }
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
