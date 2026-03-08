@@ -70,36 +70,32 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-x-hidden">
       {/* Top Bar */}
-      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-2 bg-background">
+      <header className="sticky top-0 z-20 flex items-center justify-between px-5 py-2.5 bg-background/95 backdrop-blur-sm border-b border-border/50">
         <img alt="Avcıvip Kurye" className="h-9 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
         <button className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-4 h-4" />
         </button>
       </header>
 
-      {/* Hero Card */}
-      <div className="px-5 pb-4">
+      {/* 1. Hero Card */}
+      <section className="px-5 pt-4 pb-5">
         <div className="relative h-52 rounded-2xl overflow-hidden">
           <img src={heroBg} alt="Motorlu kurye hizmeti" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
           <div className="absolute bottom-0 left-0 right-0 p-5">
-            <div className="flex items-end justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  <span className="text-primary text-xs font-semibold uppercase tracking-wider">Şu anda açık</span>
-                </div>
-                <h1 className="text-2xl font-bold text-background leading-tight">
-                  Avcıvip<br />Kurye
-                </h1>
-              </div>
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+              <span className="text-primary text-xs font-semibold uppercase tracking-wider">Şu anda açık</span>
             </div>
+            <h1 className="text-2xl font-bold text-background leading-tight">
+              Avcıvip<br />Kurye
+            </h1>
           </div>
         </div>
-      </div>
+      </section>
 
-      {/* Quick Info */}
-      <div className="px-5 pb-5 flex items-center gap-3">
+      {/* 2. Quick Info */}
+      <div className="px-5 pb-4 flex items-center gap-3">
         <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
           <MapPin className="w-3.5 h-3.5 text-foreground" />
           <span>İstanbul</span>
@@ -116,8 +112,8 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Action Buttons */}
-      <div className="px-5 pb-6">
+      {/* 3. Action Buttons */}
+      <section className="px-5 pb-8">
         <div className="grid grid-cols-4 gap-2.5">
           {actions.map(({ icon: Icon, label, href }) => {
             const Wrapper = href ? 'a' : 'button';
@@ -127,40 +123,20 @@ const Index = () => {
                 key={label}
                 {...wrapperProps as any}
                 className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
-                
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                   <Icon className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <span className="text-[11px] font-medium text-foreground">{label}</span>
-              </Wrapper>);
-
+              </Wrapper>
+            );
           })}
         </div>
-      </div>
+      </section>
 
-      {/* About Section */}
-      <div className="px-5 pb-6">
-        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hakkımızda</p>
-        <h2 className="text-lg font-bold text-foreground mb-2">
-          İstanbul Kurye'de Güvenilir İsim: <span className="text-primary">Avcıvip Kurye</span>
-        </h2>
-        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
-          Yıllardır İstanbul'un kurye sektöründe hizmet veren Avcıvip Kurye, profesyonel ekibiyle motor kurye, arabalı kurye, eczane kurye ve daha birçok özel hizmet sunmaktadır.
-        </p>
-        <div className="space-y-3 mb-6">
-          {highlights.map((item) => (
-            <div key={item} className="flex items-center gap-3">
-              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
-                <CheckCircle className="w-3.5 h-3.5 text-primary-foreground" strokeWidth={2.5} />
-              </div>
-              <span className="text-sm text-foreground">{item}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="px-5 pb-6">
+      {/* 4. Stats Grid — immediate social proof */}
+      <section className="px-5 pb-8">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Rakamlarla</p>
+        <h2 className="text-lg font-bold text-foreground mb-4">Bizi Tanıyın</h2>
         <div className="grid grid-cols-2 gap-3">
           {stats.map(({ value, label, icon: Icon, accent }) => (
             <div
@@ -177,10 +153,48 @@ const Index = () => {
             </div>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* CTA Banner */}
-      <div className="px-5 pb-6">
+      {/* 5. About Section */}
+      <section className="px-5 pb-8">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hakkımızda</p>
+        <h2 className="text-lg font-bold text-foreground mb-2">
+          İstanbul Kurye'de Güvenilir İsim: <span className="text-primary">Avcıvip Kurye</span>
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+          Yıllardır İstanbul'un kurye sektöründe hizmet veren Avcıvip Kurye, profesyonel ekibiyle motor kurye, arabalı kurye, eczane kurye ve daha birçok özel hizmet sunmaktadır.
+        </p>
+        <div className="space-y-3">
+          {highlights.map((item) => (
+            <div key={item} className="flex items-center gap-3">
+              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-3.5 h-3.5 text-primary-foreground" strokeWidth={2.5} />
+              </div>
+              <span className="text-sm text-foreground">{item}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Services */}
+      <section className="px-5 pb-8">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hizmetler</p>
+        <h2 className="text-lg font-bold text-foreground mb-4">Neler Sunuyoruz?</h2>
+        <div className="grid grid-cols-1 gap-3">
+          {services.map(({ icon: Icon, title, desc }) =>
+          <div key={title} className="bg-card rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
+              <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center mb-3">
+                <Icon className="w-6 h-6 text-foreground" strokeWidth={1.8} />
+              </div>
+              <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 7. CTA Banner */}
+      <section className="px-5 pb-8">
         <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="block w-full relative overflow-hidden rounded-2xl bg-primary p-5 text-left group">
           <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-primary-foreground/10 -translate-y-1/2 translate-x-1/2" />
           <div className="relative z-10 flex items-center justify-between">
@@ -193,31 +207,18 @@ const Index = () => {
             </div>
           </div>
         </a>
-      </div>
+      </section>
 
-      {/* Services Section */}
-      <div className="px-5 pb-6">
-        <h2 className="text-lg font-bold text-foreground mb-4">Hizmetlerimiz</h2>
-        <div className="grid grid-cols-1 gap-3">
-          {services.map(({ icon: Icon, title, desc }) =>
-          <div key={title} className="bg-card rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
-              <div className="w-12 h-12 rounded-xl flex items-center justify-center">
-                <Icon className="w-6 h-6 text-foreground" strokeWidth={1.8} />
-              </div>
-              <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
-              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* How It Works */}
+      {/* 8. How It Works */}
       <ProcessTimeline />
 
-      {/* Reviews */}
-      <div className="pb-6">
-        <h2 className="text-lg font-bold text-foreground mb-1 px-5">Müşterilerimiz Ne <em>Diyor?</em></h2>
-        <div className="flex gap-3 overflow-x-auto px-5 py-3 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+      {/* 9. Reviews */}
+      <section className="pb-8">
+        <div className="px-5 mb-4">
+          <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Yorumlar</p>
+          <h2 className="text-lg font-bold text-foreground">Müşterilerimiz Ne Diyor?</h2>
+        </div>
+        <div className="flex gap-3 overflow-x-auto px-5 py-1 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {reviews.map(({ name, title, text, rating }) =>
           <div key={name} className="bg-card rounded-2xl p-5 border border-border min-w-[280px] max-w-[300px] flex-shrink-0 snap-start flex flex-col justify-between">
               <div>
@@ -240,10 +241,11 @@ const Index = () => {
             </div>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* FAQ */}
-      <div className="px-5 pb-6">
+      {/* 10. FAQ */}
+      <section className="px-5 pb-8">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">SSS</p>
         <h2 className="text-lg font-bold text-foreground mb-4">Sık Sorulan Sorular</h2>
         <div className="space-y-2">
           {faqs.map(({ q, a }, i) =>
@@ -251,7 +253,6 @@ const Index = () => {
             key={i}
             onClick={() => setOpenFaq(openFaq === i ? null : i)}
             className="w-full text-left bg-card rounded-2xl border border-border overflow-hidden transition-colors hover:border-primary/30">
-            
               <div className="flex items-center justify-between p-4">
                 <p className="text-sm font-medium text-foreground pr-4">{q}</p>
                 <ChevronRight className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-90' : ''}`} />
@@ -264,10 +265,10 @@ const Index = () => {
             </button>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* Contact CTA */}
-      <div className="px-5 pb-6">
+      {/* 11. Contact CTA */}
+      <section className="px-5 pb-8">
         <div className="bg-foreground rounded-2xl p-5 text-center">
           <MessageCircle className="w-8 h-8 text-primary mx-auto mb-3" />
           <p className="text-base font-bold text-background mb-1">Bize Ulaşın</p>
@@ -283,7 +284,7 @@ const Index = () => {
             </a>
           </div>
         </div>
-      </div>
+      </section>
 
       {/* Footer */}
       <footer className="px-5 pb-24 pt-2">
