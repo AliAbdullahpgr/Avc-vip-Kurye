@@ -31,9 +31,10 @@ const services = [
 
 
 const reviews = [
-{ name: "Ahmet Y.", text: "Çok hızlı ve güvenilir bir hizmet sunuyorlar. Siparişimi verdikten sadece 45 dakika sonra kuryem kapıdaydı. Paketim de özenle sarılmıştı, hiçbir hasar yoktu. Her zaman zamanında teslim ediyorlar, kesinlikle tavsiye ederim.", rating: 5 },
-{ name: "Elif K.", text: "Kargolarım her zaman sağlam ve eksiksiz ulaşıyor. Özellikle kırılacak eşyalarımı bile güvenle teslim ettiler. Müşteri hizmetleri de çok ilgili, her aradığımda anında yardımcı oluyorlar. Teşekkürler Avcıvip!", rating: 5 },
-{ name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Gece geç saatte acil bir kargom vardı, hemen ilgilendiler ve sabaha kalmadan teslim ettiler. Fiyatları da gayet makul. İstanbul'da kurye arayan herkese gönül rahatlığıyla tavsiye ederim.", rating: 5 }];
+{ name: "Ahmet Y.", title: "E-ticaret Sahibi", text: "Yıllardır Avcıvip Kurye ile çalışıyoruz. Zamanında, güvenilir ve profesyonel. Kesinlikle tavsiye ederim.", rating: 5 },
+{ name: "Elif K.", title: "Eczane Müdürü", text: "Eczanemizden hastalarımıza ilaç göndermemiz gerekiyor. Avcıvip sayesinde ilaçlarımız her zaman zamanında ve güvenle ulaşıyor.", rating: 5 },
+{ name: "Murat D.", title: "Restoran İşletmecisi", text: "7/24 ulaşılabilir olmaları büyük avantaj. Gece geç saatte acil bir kargom vardı, hemen ilgilendiler ve sabaha kalmadan teslim ettiler.", rating: 5 },
+{ name: "Fatma S.", title: "Avukat", text: "Önemli evraklarımı güvenle ve hızlıca teslim ediyorlar. Kurumsal hizmet anlayışları gerçekten üst düzey. Çok memnunum.", rating: 5 }];
 
 
 const faqs = [
