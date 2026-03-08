@@ -3,6 +3,7 @@ import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, Chevron
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
+import avcivipLogo from "@/assets/avcivip-logo.png";
 import SplashScreen from "@/components/SplashScreen";
 
 const PHONE = "+905309223424";
@@ -34,9 +35,7 @@ const Index = () => {
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-hidden">
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
-        <span className="text-foreground font-bold text-lg tracking-tight">
-          Avcıvip Kurye
-        </span>
+        <img src={avcivipLogo} alt="Avcıvip Kurye" className="h-10 object-contain" />
         <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
         </button>
