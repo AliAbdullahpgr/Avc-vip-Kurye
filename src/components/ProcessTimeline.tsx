@@ -118,6 +118,7 @@ const ProcessTimeline = () => {
           })}
         </div>
       </div>
+      </div>
     </div>);
 
 };
