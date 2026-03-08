@@ -18,7 +18,7 @@ const slides = [
             Hızlı Sipariş<br />
             Güvenilir Teslimat
           </h1>
-          <p className="text-muted-foreground text-sm">motokurye.com</p>
+          <p className="text-muted-foreground text-sm">avcivipkurye.com</p>
         </div>
       </div>
     ),

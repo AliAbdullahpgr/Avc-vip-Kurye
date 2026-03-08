@@ -5,10 +5,14 @@ import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
 import SplashScreen from "@/components/SplashScreen";
 
+const PHONE = "+905309223424";
+const WA_LINK = `https://wa.me/${PHONE}`;
+const TEL_LINK = `tel:${PHONE}`;
+
 const actions = [
-{ icon: Phone, label: "Ara" },
-{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj" },
-{ icon: Package, label: "Kargo" },
+{ icon: Phone, label: "Ara", href: TEL_LINK },
+{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj", href: WA_LINK },
+{ icon: Package, label: "Kargo", href: WA_LINK },
 { icon: Share2, label: "Paylaş" }];
 
 
@@ -31,7 +35,7 @@ const Index = () => {
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
         <span className="text-foreground font-bold text-lg tracking-tight">
-          MotoKurye
+          Avcıvip Kurye
         </span>
         <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
@@ -56,7 +60,7 @@ const Index = () => {
                   <span className="text-primary text-xs font-semibold uppercase tracking-wider">Şu anda açık</span>
                 </div>
                 <h1 className="text-2xl font-bold text-background leading-tight">
-                  MotoKurye<br />Express
+                  Avcıvip<br />Kurye
                 </h1>
               </div>
             </div>
@@ -85,17 +89,21 @@ const Index = () => {
       {/* Action Buttons */}
       <div className="px-5 pb-6">
         <div className="grid grid-cols-4 gap-2.5">
-          {actions.map(({ icon: Icon, label }) =>
-          <button
-            key={label}
-            className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
-            
+          {actions.map(({ icon: Icon, label, href }) => {
+            const Wrapper = href ? 'a' : 'button';
+            const wrapperProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+            return (
+            <Wrapper
+              key={label}
+              {...wrapperProps as any}
+              className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
               <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
               <span className="text-[11px] font-medium text-foreground">{label}</span>
-            </button>
-          )}
+            </Wrapper>
+            );
+          })}
         </div>
       </div>
 
@@ -133,9 +141,9 @@ const Index = () => {
       </div>
 
       {/* WhatsApp FAB */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
+      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <WhatsAppIcon className="w-7 h-7" />
-      </button>
+      </a>
     </div>);
 
 };
