@@ -58,8 +58,8 @@ const Index = () => {
                   MotoKurye<br />Express
                 </h1>
               </div>
-              <div className="w-16 h-16 rounded-2xl bg-background border-2 border-primary shadow-lg flex items-center justify-center overflow-hidden -mb-1">
-                <img alt="Logo" className="w-11 h-11 object-contain border-8 border-muted border-double rounded-full shadow-2xl" src="/lovable-uploads/3ad97a6c-3fdf-485d-b247-5d046e35151e.png" />
+              <div className="w-20 h-20 rounded-3xl bg-card border-2 border-primary shadow-lg flex items-center justify-center overflow-hidden -mb-1">
+                <img alt="Logo" className="w-14 h-14 object-contain rounded-2xl" src="/lovable-uploads/3ad97a6c-3fdf-485d-b247-5d046e35151e.png" />
               </div>
             </div>
           </div>
