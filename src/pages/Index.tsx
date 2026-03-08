@@ -195,25 +195,28 @@ const Index = () => {
       </div>
 
       {/* Reviews */}
-      <div className="px-5 pb-6">
-        <h2 className="text-lg font-bold text-foreground mb-4">Müşteri Yorumları</h2>
-        <div className="space-y-2.5">
-          {reviews.map(({ name, text, rating }) =>
-          <div key={name} className="bg-card rounded-2xl p-4 border border-border">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
-                  <span className="text-xs font-bold text-background">{name[0]}</span>
+      <div className="pb-6">
+        <h2 className="text-lg font-bold text-foreground mb-1 px-5">Müşterilerimiz Ne <em>Diyor?</em></h2>
+        <div className="flex gap-3 overflow-x-auto px-5 py-3 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          {reviews.map(({ name, title, text, rating }) =>
+          <div key={name} className="bg-card rounded-2xl p-5 border border-border min-w-[280px] max-w-[300px] flex-shrink-0 snap-start flex flex-col justify-between">
+              <div>
+                <div className="flex gap-0.5 mb-3">
+                  {Array.from({ length: rating }).map((_, i) =>
+                  <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                  )}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{text}"</p>
+              </div>
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                  <span className="text-sm font-bold text-primary-foreground">{name[0]}</span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{name}</p>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: rating }).map((_, i) =>
-                  <Star key={i} className="w-3 h-3 fill-primary text-primary" />
-                  )}
-                  </div>
+                  <p className="text-[11px] text-muted-foreground">{title}</p>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{text}</p>
             </div>
           )}
         </div>
