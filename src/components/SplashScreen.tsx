@@ -116,16 +116,25 @@ const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
   return (
     <>
       {slides[current].render(fadeIn)}
-      {/* Dots */}
-      <div className="fixed bottom-10 left-1/2 -translate-x-1/2 z-[60] flex gap-2">
-        {slides.map((_, i) => (
-          <div
-            key={i}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === current ? "w-8 bg-white" : "w-1.5 bg-white/30"
-            }`}
-          />
-        ))}
+      {/* Bottom bar: dots + skip */}
+      <div className="fixed bottom-10 left-0 right-0 z-[60] flex items-center justify-between px-8">
+        <div className="flex gap-2">
+          {slides.map((_, i) => (
+            <div
+              key={i}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === current ? "w-8 bg-white" : "w-1.5 bg-white/30"
+              }`}
+            />
+          ))}
+        </div>
+        <button
+          onClick={onFinish}
+          className="text-white/60 text-sm font-medium hover:text-white transition-colors"
+          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+        >
+          Atla →
+        </button>
       </div>
     </>
   );

@@ -20,10 +20,10 @@ const Index = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background w-full max-w-md mx-auto relative sm:max-w-md">
+    <div className="min-h-screen bg-background w-full max-w-md mx-auto relative">
       {/* Top Bar */}
       <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4">
-        <span className="text-accent font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+        <span className="text-primary font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
           MotoKurye
         </span>
         <button className="text-foreground/70 hover:text-foreground transition-colors">
@@ -42,7 +42,7 @@ const Index = () => {
 
         {/* Badge */}
         <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-30">
-          <div className="w-24 h-24 rounded-full bg-background border-4 border-accent shadow-lg flex items-center justify-center overflow-hidden">
+          <div className="w-24 h-24 rounded-full bg-card border-4 border-primary shadow-lg flex items-center justify-center overflow-hidden">
             <img src={logoBadge} alt="Logo" className="w-16 h-16 object-contain" />
           </div>
         </div>
@@ -54,7 +54,7 @@ const Index = () => {
           <h1 className="text-xl font-bold text-foreground tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             MotoKurye Express
           </h1>
-          <CheckCircle className="w-4.5 h-4.5 text-accent" />
+          <CheckCircle className="w-4 h-4 text-primary" />
         </div>
         <p className="text-sm text-muted-foreground">Hızlı & güvenilir kurye hizmeti</p>
       </div>
@@ -65,9 +65,9 @@ const Index = () => {
           {actions.map(({ icon: Icon, label }) => (
             <button
               key={label}
-              className="flex flex-col items-center gap-2 py-4 rounded-xl border border-border bg-card hover:border-accent/40 hover:bg-accent/5 transition-all"
+              className="flex flex-col items-center gap-2 py-4 rounded-xl border border-border bg-card hover:border-primary/40 hover:bg-primary/5 transition-all"
             >
-              <Icon className="w-6 h-6 text-accent" strokeWidth={1.8} />
+              <Icon className="w-6 h-6 text-primary" strokeWidth={1.8} />
               <span className="text-xs font-medium text-foreground">{label}</span>
             </button>
           ))}
@@ -75,14 +75,14 @@ const Index = () => {
       </div>
 
       {/* Status Bar */}
-      <div className="mx-6 mb-6 px-4 py-3.5 rounded-xl bg-accent text-accent-foreground flex items-center justify-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-accent-foreground animate-pulse" />
+      <div className="mx-6 mb-6 px-4 py-3.5 rounded-xl bg-primary text-primary-foreground flex items-center justify-center gap-2">
+        <span className="w-2 h-2 rounded-full bg-primary-foreground animate-pulse" />
         <span className="text-sm font-semibold">Şu anda açık</span>
-        <span className="text-sm text-accent-foreground/70">· 24 saat açık</span>
+        <span className="text-sm text-primary-foreground/70">· 24 saat açık</span>
       </div>
 
       {/* WhatsApp FAB */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-accent text-accent-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
+      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <MessageSquare className="w-6 h-6" />
       </button>
     </div>
