@@ -23,7 +23,7 @@ const Index = () => {
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative sm:max-w-md">
       {/* Top Bar */}
       <header className="absolute top-0 left-0 right-0 z-20 flex items-center justify-between px-5 py-4">
-        <span className="text-primaryy font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+        <span className="text-primaryyy font-bold text-lg tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
           MotoKurye
         </span>
         <button className="text-foreground/70 hover:text-foreground transition-colors">
@@ -42,7 +42,7 @@ const Index = () => {
 
         {/* Badge */}
         <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-30">
-          <div className="w-24 h-24 rounded-full bgcard border-4 border-primaryt shadow-lg flex items-center justify-center overflow-hidden">
+          <div className="w-24 h-24 rounded-full bcard border-4 border-primaryadow-lg flex items-center justify-center overflow-hidden">
             <img src={logoBadge} alt="Logo" className="w-16 h-16 object-contain" />
           </div>
         </div>
@@ -54,7 +54,7 @@ const Index = () => {
           <h1 className="text-xl font-bold text-foreground tracking-tight" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
             MotoKurye Express
           </h1>
-          <CheckCircle className="w-4.5 h-4.5 text-accent" />
+          <CheckCircle className="w-4.5 h-4.5 text-acceprimary
         </div>
         <p className="text-sm text-muted-foreground">Hızlı & güvenilir kurye hizmeti</p>
       </div>
