@@ -81,7 +81,7 @@ const Index = () => {
       </div>
 
       {/* WhatsApp FAB */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-accent text-accent-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
+      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <MessageSquare className="w-6 h-6" />
       </button>
     </div>
