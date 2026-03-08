@@ -178,8 +178,8 @@ const Index = () => {
           { step: "3", title: "Teslim Edilsin", desc: "Gönderiniz güvenle yerine ulaşır" }].
           map(({ step, title, desc }) =>
           <div key={step} className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border">
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
-                <span className="text-sm font-bold text-primary-foreground">{step}</span>
+              <div className="w-9 h-9 rounded-xl bg-foreground flex items-center justify-center flex-shrink-0">
+                <span className="text-sm font-extrabold text-background">{step}</span>
               </div>
               <div>
                 <p className="text-sm font-semibold text-foreground">{title}</p>
