@@ -31,9 +31,10 @@ const services = [
 
 
 const reviews = [
-{ name: "Ahmet Y.", text: "Çok hızlı ve güvenilir bir hizmet sunuyorlar. Siparişimi verdikten sadece 45 dakika sonra kuryem kapıdaydı. Paketim de özenle sarılmıştı, hiçbir hasar yoktu. Her zaman zamanında teslim ediyorlar, kesinlikle tavsiye ederim.", rating: 5 },
-{ name: "Elif K.", text: "Kargolarım her zaman sağlam ve eksiksiz ulaşıyor. Özellikle kırılacak eşyalarımı bile güvenle teslim ettiler. Müşteri hizmetleri de çok ilgili, her aradığımda anında yardımcı oluyorlar. Teşekkürler Avcıvip!", rating: 5 },
-{ name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Gece geç saatte acil bir kargom vardı, hemen ilgilendiler ve sabaha kalmadan teslim ettiler. Fiyatları da gayet makul. İstanbul'da kurye arayan herkese gönül rahatlığıyla tavsiye ederim.", rating: 5 }];
+{ name: "Ahmet Y.", title: "E-ticaret Sahibi", text: "Yıllardır Avcıvip Kurye ile çalışıyoruz. Zamanında, güvenilir ve profesyonel. Kesinlikle tavsiye ederim.", rating: 5 },
+{ name: "Elif K.", title: "Eczane Müdürü", text: "Eczanemizden hastalarımıza ilaç göndermemiz gerekiyor. Avcıvip sayesinde ilaçlarımız her zaman zamanında ve güvenle ulaşıyor.", rating: 5 },
+{ name: "Murat D.", title: "Restoran İşletmecisi", text: "7/24 ulaşılabilir olmaları büyük avantaj. Gece geç saatte acil bir kargom vardı, hemen ilgilendiler ve sabaha kalmadan teslim ettiler.", rating: 5 },
+{ name: "Fatma S.", title: "Avukat", text: "Önemli evraklarımı güvenle ve hızlıca teslim ediyorlar. Kurumsal hizmet anlayışları gerçekten üst düzey. Çok memnunum.", rating: 5 }];
 
 
 const faqs = [
@@ -194,25 +195,28 @@ const Index = () => {
       </div>
 
       {/* Reviews */}
-      <div className="px-5 pb-6">
-        <h2 className="text-lg font-bold text-foreground mb-4">Müşteri Yorumları</h2>
-        <div className="space-y-2.5">
-          {reviews.map(({ name, text, rating }) =>
-          <div key={name} className="bg-card rounded-2xl p-4 border border-border">
-              <div className="flex items-center gap-2 mb-2">
-                <div className="w-8 h-8 rounded-full bg-foreground flex items-center justify-center">
-                  <span className="text-xs font-bold text-background">{name[0]}</span>
+      <div className="pb-6">
+        <h2 className="text-lg font-bold text-foreground mb-1 px-5">Müşterilerimiz Ne <em>Diyor?</em></h2>
+        <div className="flex gap-3 overflow-x-auto px-5 py-3 snap-x snap-mandatory scrollbar-hide" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          {reviews.map(({ name, title, text, rating }) =>
+          <div key={name} className="bg-card rounded-2xl p-5 border border-border min-w-[280px] max-w-[300px] flex-shrink-0 snap-start flex flex-col justify-between">
+              <div>
+                <div className="flex gap-0.5 mb-3">
+                  {Array.from({ length: rating }).map((_, i) =>
+                  <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                  )}
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed mb-4">"{text}"</p>
+              </div>
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-9 h-9 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                  <span className="text-sm font-bold text-primary-foreground">{name[0]}</span>
                 </div>
                 <div>
                   <p className="text-sm font-semibold text-foreground">{name}</p>
-                  <div className="flex gap-0.5">
-                    {Array.from({ length: rating }).map((_, i) =>
-                  <Star key={i} className="w-3 h-3 fill-primary text-primary" />
-                  )}
-                  </div>
+                  <p className="text-[11px] text-muted-foreground">{title}</p>
                 </div>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">{text}</p>
             </div>
           )}
         </div>
