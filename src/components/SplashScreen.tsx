@@ -117,7 +117,7 @@ const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
       }, 300);
     };
 
-    const interval = setInterval(advance, 1200);
+    const interval = setInterval(advance, 2500);
     return () => clearInterval(interval);
   }, [onFinish]);
 
