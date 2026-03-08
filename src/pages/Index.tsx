@@ -137,9 +137,9 @@ const Index = () => {
       </div>
 
       {/* WhatsApp FAB */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
+      <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <WhatsAppIcon className="w-7 h-7" />
-      </button>
+      </a>
     </div>);
 
 };
