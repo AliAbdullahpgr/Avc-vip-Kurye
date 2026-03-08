@@ -176,22 +176,20 @@ const Index = () => {
         </div>
       </section>
 
-      {/* 6. Services — inverted band */}
-      <section className="bg-card py-8 -mx-0">
-        <div className="px-5">
-          <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hizmetler</p>
-          <h2 className="text-lg font-bold text-foreground mb-4">Neler Sunuyoruz?</h2>
-          <div className="grid grid-cols-1 gap-3">
-            {services.map(({ icon: Icon, title, desc }) =>
-            <div key={title} className="bg-background rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
-                <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center mb-3">
-                  <Icon className="w-6 h-6 text-foreground" strokeWidth={1.8} />
-                </div>
-                <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
-                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+      {/* 6. Services */}
+      <section className="px-5 pb-8">
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hizmetler</p>
+        <h2 className="text-lg font-bold text-foreground mb-4">Neler Sunuyoruz?</h2>
+        <div className="grid grid-cols-1 gap-3">
+          {services.map(({ icon: Icon, title, desc }) =>
+          <div key={title} className="bg-card rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
+              <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center mb-3">
+                <Icon className="w-6 h-6 text-foreground" strokeWidth={1.8} />
               </div>
-            )}
-          </div>
+              <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
+              <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+            </div>
+          )}
         </div>
       </section>
 
