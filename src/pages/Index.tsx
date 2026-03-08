@@ -89,17 +89,21 @@ const Index = () => {
       {/* Action Buttons */}
       <div className="px-5 pb-6">
         <div className="grid grid-cols-4 gap-2.5">
-          {actions.map(({ icon: Icon, label }) =>
-          <button
-            key={label}
-            className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
-            
+          {actions.map(({ icon: Icon, label, href }) => {
+            const Wrapper = href ? 'a' : 'button';
+            const wrapperProps = href ? { href, target: '_blank', rel: 'noopener noreferrer' } : {};
+            return (
+            <Wrapper
+              key={label}
+              {...wrapperProps as any}
+              className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
               <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
               <span className="text-[11px] font-medium text-foreground">{label}</span>
-            </button>
-          )}
+            </Wrapper>
+            );
+          })}
         </div>
       </div>
 
