@@ -1,6 +1,8 @@
+import { useState, useCallback } from "react";
 import { Phone, MessageCircle, Package, Share2, Menu, CheckCircle, MessageSquare } from "lucide-react";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
+import SplashScreen from "@/components/SplashScreen";
 
 const actions = [
   { icon: Phone, label: "Ara" },
@@ -10,6 +12,13 @@ const actions = [
 ];
 
 const Index = () => {
+  const [showSplash, setShowSplash] = useState(true);
+  const handleSplashFinish = useCallback(() => setShowSplash(false), []);
+
+  if (showSplash) {
+    return <SplashScreen onFinish={handleSplashFinish} />;
+  }
+
   return (
     <div className="min-h-screen bg-background max-w-md mx-auto relative">
       {/* Top Bar */}
