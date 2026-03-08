@@ -75,9 +75,9 @@ const Index = () => {
 
       {/* Status Bar */}
       <div className="mx-6 mb-6 px-4 py-3.5 rounded-xl bg-primary text-primary-foreground flex items-center justify-center gap-2">
-        <span className="w-2 h-2 rounded-full bg-accent-foreground animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-primary-foreground animate-pulse" />
         <span className="text-sm font-semibold">Şu anda açık</span>
-        <span className="text-sm text-accent-foreground/70">· 24 saat açık</span>
+        <span className="text-sm text-primary-foreground/70">· 24 saat açık</span>
       </div>
 
       {/* WhatsApp FAB */}
