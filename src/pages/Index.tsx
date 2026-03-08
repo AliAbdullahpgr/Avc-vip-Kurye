@@ -41,7 +41,7 @@ const Index = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-background/70 via-background/40 to-background" />
 
         {/* Badge */}
-        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-10">
+        <div className="absolute -bottom-12 left-1/2 -translate-x-1/2 z-30">
           <div className="w-24 h-24 rounded-full bg-background border-4 border-accent shadow-lg flex items-center justify-center overflow-hidden">
             <img src={logoBadge} alt="Logo" className="w-16 h-16 object-contain" />
           </div>
