@@ -3,6 +3,7 @@ import { Phone, Package, Share2, Menu, CheckCircle, MapPin, Clock, Star, Chevron
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
+import avcivipLogo from "@/assets/avcivip-logo.png";
 import SplashScreen from "@/components/SplashScreen";
 
 const PHONE = "+905309223424";
