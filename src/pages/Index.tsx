@@ -93,7 +93,7 @@ const Index = () => {
             key={label}
             className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
             
-              <div className="w-11 h-11 rounded-xl bg-card text-foreground flex items-center justify-center">
+              <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
               <span className="text-[11px] font-medium text-foreground">{label}</span>
