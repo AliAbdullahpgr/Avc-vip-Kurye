@@ -1,88 +1,79 @@
 import { useState, useEffect } from "react";
 import { Bike, Package, MapPin, Clock } from "lucide-react";
 
+// Colors: #C1F11D (lime), #FFFFFF (white), #151515 (black), #797979 (gray), #FFFEE9 (cream)
+
 const slides = [
-  // Slide 1: Dark navy with green circle & orange shield
+  // Slide 1: Black bg with lime accents
   {
     render: (fadeIn: boolean) => (
-      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[hsl(220,55%,12%)] overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
-        {/* Large green circle top-right */}
-        <div className="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-[hsl(145,65%,45%)]" />
-        {/* Blue overlay shape */}
-        <div className="absolute top-0 right-0 w-64 h-80 bg-[hsl(215,50%,25%)]/50 rounded-bl-[100px]" />
-        {/* Bottom-right orange shield */}
-        <div className="absolute bottom-20 right-6 w-24 h-32">
-          <div className="w-full h-full bg-[hsl(35,85%,55%)] rounded-t-[28px] rounded-bl-[28px] relative">
-            <div className="absolute top-5 left-3.5 w-10 h-14 bg-[hsl(220,55%,12%)] rounded-t-[18px] rounded-bl-[18px]" />
-          </div>
-        </div>
+      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-background overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
+        <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-primary" />
+        <div className="absolute bottom-24 right-8 w-20 h-28 bg-accent rounded-t-[24px] rounded-bl-[24px]" />
+        <div className="absolute top-16 left-6 w-12 h-12 rounded-full border-2 border-muted-foreground/30" />
 
-        {/* Content — centered */}
         <div className="px-8 text-center relative z-10">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-[hsl(145,65%,45%)] text-white text-[11px] font-bold tracking-wide uppercase mb-6">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-primary text-primary-foreground text-[11px] font-bold tracking-wide uppercase mb-6">
             Kurye Hizmeti
           </span>
-          <h1
-            className="text-3xl font-bold text-white leading-tight mb-3"
-            style={{ fontFamily: "'Space Grotesk', sans-serif" }}
-          >
+          <h1 className="text-3xl font-bold text-foreground leading-tight mb-3">
             Hızlı Sipariş<br />
             Güvenilir Teslimat
           </h1>
-          <p className="text-white/60 text-sm">motokurye.com</p>
+          <p className="text-muted-foreground text-sm">motokurye.com</p>
         </div>
       </div>
     ),
   },
-  // Slide 2: Green bg
+  // Slide 2: Lime bg
   {
     render: (fadeIn: boolean) => (
-      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[hsl(145,65%,42%)] overflow-hidden transition-opacity duration-300 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
-        <div className="absolute top-[-40px] left-[-40px] w-48 h-48 rounded-full bg-white/10" />
+      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-primary overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
+        <div className="absolute top-[-40px] left-[-40px] w-48 h-48 rounded-full bg-primary-foreground/10" />
         <div className="px-8 text-center">
-          <div className="w-20 h-20 rounded-3xl bg-white/20 flex items-center justify-center mb-8 mx-auto">
-            <Package className="w-10 h-10 text-white" strokeWidth={1.5} />
+          <div className="w-20 h-20 rounded-3xl bg-primary-foreground/15 flex items-center justify-center mb-8 mx-auto">
+            <Package className="w-10 h-10 text-primary-foreground" strokeWidth={1.5} />
           </div>
-          <h1 className="text-3xl font-bold text-white leading-tight mb-3" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <h1 className="text-3xl font-bold text-primary-foreground leading-tight mb-3">
             Kolay Sipariş<br />Hızlı Teslimat.
           </h1>
-          <p className="text-white/70 text-sm">Paketiniz güvende, her zaman.</p>
+          <p className="text-primary-foreground/60 text-sm">Paketiniz güvende, her zaman.</p>
         </div>
       </div>
     ),
   },
-  // Slide 3: Blue bg with stats
+  // Slide 3: Cream bg with stats
   {
     render: (fadeIn: boolean) => (
-      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[hsl(200,80%,50%)] to-[hsl(210,70%,38%)] overflow-hidden transition-opacity duration-300 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
-        <div className="absolute bottom-[-30px] right-[-30px] w-40 h-40 rounded-full bg-white/10" />
+      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-accent overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
+        <div className="absolute bottom-[-30px] right-[-30px] w-40 h-40 rounded-full bg-primary/20" />
         <div className="px-8 text-center">
-          <h1 className="text-7xl font-bold text-white mb-2" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <h1 className="text-7xl font-bold text-accent-foreground mb-2">
             98%
           </h1>
-          <p className="text-white/90 text-lg font-semibold mb-1">Zamanında Teslimat</p>
-          <p className="text-white/60 text-sm">Müşteri memnuniyeti garantisi.</p>
+          <p className="text-accent-foreground text-lg font-semibold mb-1">Zamanında Teslimat</p>
+          <p className="text-muted-foreground text-sm">Müşteri memnuniyeti garantisi.</p>
           <div className="flex gap-3 mt-8 justify-center">
-            <div className="w-16 h-24 rounded-xl bg-[hsl(35,85%,55%)]" />
-            <div className="w-16 h-24 rounded-xl bg-[hsl(220,50%,25%)] mt-6" />
+            <div className="w-16 h-24 rounded-xl bg-primary" />
+            <div className="w-16 h-24 rounded-xl bg-background mt-6" />
           </div>
         </div>
       </div>
     ),
   },
-  // Slide 4: Orange bg
+  // Slide 4: White bg
   {
     render: (fadeIn: boolean) => (
-      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[hsl(30,85%,55%)] to-[hsl(25,80%,45%)] overflow-hidden transition-opacity duration-300 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
-        <div className="absolute top-[-50px] right-[-50px] w-52 h-52 rounded-full bg-white/10" />
+      <div className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-foreground overflow-hidden transition-opacity duration-500 ${fadeIn ? "opacity-100" : "opacity-0"}`}>
+        <div className="absolute top-[-50px] right-[-50px] w-52 h-52 rounded-full bg-primary/15" />
         <div className="px-8 text-center">
-          <div className="w-20 h-20 rounded-3xl bg-white/20 flex items-center justify-center mb-8 mx-auto">
-            <Clock className="w-10 h-10 text-white" strokeWidth={1.5} />
+          <div className="w-20 h-20 rounded-3xl bg-primary flex items-center justify-center mb-8 mx-auto">
+            <Clock className="w-10 h-10 text-primary-foreground" strokeWidth={1.5} />
           </div>
-          <h1 className="text-3xl font-bold text-white leading-tight mb-3" style={{ fontFamily: "'Space Grotesk', sans-serif" }}>
+          <h1 className="text-3xl font-bold text-background leading-tight mb-3">
             Her An<br />Her Yere.
           </h1>
-          <p className="text-white/70 text-sm">Gece gündüz kesintisiz hizmet.</p>
+          <p className="text-muted-foreground text-sm">Gece gündüz kesintisiz hizmet.</p>
         </div>
       </div>
     ),
@@ -92,6 +83,17 @@ const slides = [
 const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
   const [current, setCurrent] = useState(0);
   const [fadeIn, setFadeIn] = useState(true);
+
+  // Determine dot/skip colors based on slide bg
+  const isDarkBg = current === 0; // black bg
+  const isLimeBg = current === 1; // lime bg
+  const isLightBg = current === 2 || current === 3; // cream or white bg
+
+  const dotActive = isDarkBg || isLimeBg ? "bg-foreground" : "bg-background";
+  const dotInactive = isDarkBg || isLimeBg ? "bg-foreground/30" : "bg-background/30";
+  const skipColor = isDarkBg || isLimeBg
+    ? "text-foreground/60 hover:text-foreground"
+    : "text-background/60 hover:text-background";
 
   useEffect(() => {
     let slideIndex = 0;
@@ -123,15 +125,14 @@ const SplashScreen = ({ onFinish }: { onFinish: () => void }) => {
             <div
               key={i}
               className={`h-1.5 rounded-full transition-all duration-300 ${
-                i === current ? "w-8 bg-white" : "w-1.5 bg-white/30"
+                i === current ? `w-8 ${dotActive}` : `w-1.5 ${dotInactive}`
               }`}
             />
           ))}
         </div>
         <button
           onClick={onFinish}
-          className="text-white/60 text-sm font-medium hover:text-white transition-colors"
-          style={{ fontFamily: "'Space Grotesk', sans-serif" }}
+          className={`text-sm font-medium transition-colors ${skipColor}`}
         >
           Atla →
         </button>
