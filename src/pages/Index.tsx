@@ -138,16 +138,44 @@ const Index = () => {
         </div>
       </div>
 
-      {/* Stats Row */}
+      {/* About Section */}
       <div className="px-5 pb-6">
-        <div className="grid grid-cols-3 gap-2.5">
-          {stats.map(({ value, label, icon: Icon }) =>
-          <div key={label} className="bg-card rounded-2xl p-4 text-center">
-              <Icon className="w-5 h-5 text-foreground mx-auto mb-2" strokeWidth={1.5} />
-              <p className="text-xl font-bold text-foreground">{value}</p>
-              <p className="text-[11px] text-muted-foreground mt-0.5">{label}</p>
+        <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-widest mb-1">Hakkımızda</p>
+        <h2 className="text-lg font-bold text-foreground mb-2">
+          İstanbul Kurye'de Güvenilir İsim: <span className="text-primary">Avcıvip Kurye</span>
+        </h2>
+        <p className="text-sm text-muted-foreground leading-relaxed mb-5">
+          Yıllardır İstanbul'un kurye sektöründe hizmet veren Avcıvip Kurye, profesyonel ekibiyle motor kurye, arabalı kurye, eczane kurye ve daha birçok özel hizmet sunmaktadır.
+        </p>
+        <div className="space-y-3 mb-6">
+          {highlights.map((item) => (
+            <div key={item} className="flex items-center gap-3">
+              <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center flex-shrink-0">
+                <CheckCircle className="w-3.5 h-3.5 text-primary-foreground" strokeWidth={2.5} />
+              </div>
+              <span className="text-sm text-foreground">{item}</span>
             </div>
-          )}
+          ))}
+        </div>
+      </div>
+
+      {/* Stats Grid */}
+      <div className="px-5 pb-6">
+        <div className="grid grid-cols-2 gap-3">
+          {stats.map(({ value, label, icon: Icon, accent }) => (
+            <div
+              key={label}
+              className={`rounded-2xl p-5 flex flex-col items-start gap-3 ${
+                accent ? 'bg-primary' : 'bg-foreground'
+              }`}
+            >
+              <Icon className={`w-5 h-5 ${accent ? 'text-primary-foreground' : 'text-primary'}`} strokeWidth={1.8} />
+              <div>
+                <p className={`text-3xl font-bold ${accent ? 'text-primary-foreground' : 'text-background'}`}>{value}</p>
+                <p className={`text-[10px] font-semibold uppercase tracking-wider mt-1 ${accent ? 'text-primary-foreground/70' : 'text-background/50'}`}>{label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
 
