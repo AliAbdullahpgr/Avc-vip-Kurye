@@ -27,15 +27,12 @@ const Index = () => {
 
   return (
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-hidden">
-      {/* Decorative shape */}
-      <div className="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-primary/5" />
-
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
-        <span className="text-primary font-bold text-lg tracking-tight">
+        <span className="text-foreground font-bold text-lg tracking-tight">
           MotoKurye
         </span>
-        <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-foreground/70 hover:text-foreground transition-colors">
+        <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
         </button>
       </header>
@@ -48,7 +45,7 @@ const Index = () => {
             alt="Motorlu kurye hizmeti"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
 
           <div className="absolute bottom-0 left-0 right-0 p-5">
             <div className="flex items-end justify-between">
@@ -57,11 +54,11 @@ const Index = () => {
                   <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                   <span className="text-primary text-xs font-semibold uppercase tracking-wider">Şu anda açık</span>
                 </div>
-                <h1 className="text-2xl font-bold text-foreground leading-tight">
+                <h1 className="text-2xl font-bold text-background leading-tight">
                   MotoKurye<br />Express
                 </h1>
               </div>
-              <div className="w-16 h-16 rounded-2xl bg-card border-2 border-primary shadow-lg flex items-center justify-center overflow-hidden -mb-1">
+              <div className="w-16 h-16 rounded-2xl bg-background border-2 border-primary shadow-lg flex items-center justify-center overflow-hidden -mb-1">
                 <img src={logoBadge} alt="Logo" className="w-11 h-11 object-contain" />
               </div>
             </div>
@@ -72,17 +69,17 @@ const Index = () => {
       {/* Quick Info */}
       <div className="px-5 pb-5 flex items-center gap-3">
         <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
-          <MapPin className="w-3.5 h-3.5 text-primary" />
+          <MapPin className="w-3.5 h-3.5 text-foreground" />
           <span>İstanbul</span>
         </div>
-        <div className="w-1 h-1 rounded-full bg-muted-foreground/40" />
+        <div className="w-1 h-1 rounded-full bg-border" />
         <div className="flex items-center gap-1.5 text-muted-foreground text-xs">
-          <Clock className="w-3.5 h-3.5 text-primary" />
+          <Clock className="w-3.5 h-3.5 text-foreground" />
           <span>24 saat açık</span>
         </div>
-        <div className="w-1 h-1 rounded-full bg-muted-foreground/40" />
+        <div className="w-1 h-1 rounded-full bg-border" />
         <div className="flex items-center gap-1 text-muted-foreground text-xs">
-          <CheckCircle className="w-3.5 h-3.5 text-primary" />
+          <CheckCircle className="w-3.5 h-3.5 text-foreground" />
           <span>Onaylı</span>
         </div>
       </div>
@@ -93,12 +90,12 @@ const Index = () => {
           {actions.map(({ icon: Icon, label }) => (
             <button
               key={label}
-              className="flex flex-col items-center gap-2.5 py-4 rounded-2xl bg-secondary hover:bg-secondary/80 transition-all active:scale-95"
+              className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95"
             >
-              <div className="w-11 h-11 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+              <div className="w-11 h-11 rounded-xl bg-card text-foreground flex items-center justify-center">
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
-              <span className="text-[11px] font-semibold text-foreground/80">{label}</span>
+              <span className="text-[11px] font-medium text-foreground">{label}</span>
             </button>
           ))}
         </div>
@@ -108,8 +105,8 @@ const Index = () => {
       <div className="px-5 pb-6">
         <div className="grid grid-cols-3 gap-2.5">
           {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="bg-secondary rounded-2xl p-4 text-center">
-              <Icon className="w-5 h-5 text-primary mx-auto mb-2" strokeWidth={1.5} />
+            <div key={label} className="bg-card rounded-2xl p-4 text-center">
+              <Icon className="w-5 h-5 text-foreground mx-auto mb-2" strokeWidth={1.5} />
               <p className="text-xl font-bold text-foreground">
                 {value}
               </p>
@@ -119,7 +116,7 @@ const Index = () => {
         </div>
       </div>
 
-      {/* CTA Banner */}
+      {/* CTA Banner — lime highlight like reference */}
       <div className="px-5 pb-6">
         <button className="w-full relative overflow-hidden rounded-2xl bg-primary p-5 text-left group">
           <div className="absolute top-0 right-0 w-32 h-32 rounded-full bg-primary-foreground/10 -translate-y-1/2 translate-x-1/2" />
@@ -130,15 +127,15 @@ const Index = () => {
               </p>
               <p className="text-primary-foreground/60 text-xs">Hızlı ve güvenilir teslimat</p>
             </div>
-            <div className="w-10 h-10 rounded-xl bg-primary-foreground/15 flex items-center justify-center group-hover:bg-primary-foreground/25 transition-colors">
+            <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center group-hover:bg-primary-foreground/20 transition-colors">
               <ChevronRight className="w-5 h-5 text-primary-foreground" />
             </div>
           </div>
         </button>
       </div>
 
-      {/* WhatsApp FAB */}
-      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-primary text-primary-foreground shadow-[0_8px_30px_-4px_hsl(75,90%,53%,0.3)] hover:shadow-[0_8px_40px_-4px_hsl(75,90%,53%,0.4)] hover:scale-105 transition-all flex items-center justify-center">
+      {/* WhatsApp FAB — dark button, lime not overused */}
+      <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-accent text-accent-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <MessageSquare className="w-6 h-6" />
       </button>
     </div>
