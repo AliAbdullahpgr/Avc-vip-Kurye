@@ -5,17 +5,17 @@ import logoBadge from "@/assets/logo-badge.png";
 import SplashScreen from "@/components/SplashScreen";
 
 const actions = [
-  { icon: Phone, label: "Ara" },
-  { icon: MessageCircle, label: "Mesaj" },
-  { icon: Package, label: "Kargo" },
-  { icon: Share2, label: "Paylaş" },
-];
+{ icon: Phone, label: "Ara" },
+{ icon: MessageCircle, label: "Mesaj" },
+{ icon: Package, label: "Kargo" },
+{ icon: Share2, label: "Paylaş" }];
+
 
 const stats = [
-  { value: "98%", label: "Zamanında", icon: Clock },
-  { value: "24/7", label: "Hizmet", icon: Star },
-  { value: "5K+", label: "Teslimat", icon: Package },
-];
+{ value: "98%", label: "Zamanında", icon: Clock },
+{ value: "24/7", label: "Hizmet", icon: Star },
+{ value: "5K+", label: "Teslimat", icon: Package }];
+
 
 const Index = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -43,8 +43,8 @@ const Index = () => {
           <img
             src={heroBg}
             alt="Motorlu kurye hizmeti"
-            className="w-full h-full object-cover"
-          />
+            className="w-full h-full object-cover" />
+          
           <div className="absolute inset-0 bg-gradient-to-t from-foreground/80 via-foreground/30 to-transparent" />
 
           <div className="absolute bottom-0 left-0 right-0 p-5">
@@ -59,7 +59,7 @@ const Index = () => {
                 </h1>
               </div>
               <div className="w-16 h-16 rounded-2xl bg-background border-2 border-primary shadow-lg flex items-center justify-center overflow-hidden -mb-1">
-                <img src={logoBadge} alt="Logo" className="w-11 h-11 object-contain" />
+                <img alt="Logo" className="w-11 h-11 object-contain border-8 border-muted border-double rounded-full shadow-2xl" src="/lovable-uploads/3ad97a6c-3fdf-485d-b247-5d046e35151e.png" />
               </div>
             </div>
           </div>
@@ -87,32 +87,32 @@ const Index = () => {
       {/* Action Buttons */}
       <div className="px-5 pb-6">
         <div className="grid grid-cols-4 gap-2.5">
-          {actions.map(({ icon: Icon, label }) => (
-            <button
-              key={label}
-              className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95"
-            >
+          {actions.map(({ icon: Icon, label }) =>
+          <button
+            key={label}
+            className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
+            
               <div className="w-11 h-11 rounded-xl bg-card text-foreground flex items-center justify-center">
                 <Icon className="w-5 h-5" strokeWidth={1.8} />
               </div>
               <span className="text-[11px] font-medium text-foreground">{label}</span>
             </button>
-          ))}
+          )}
         </div>
       </div>
 
       {/* Stats Row */}
       <div className="px-5 pb-6">
         <div className="grid grid-cols-3 gap-2.5">
-          {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="bg-card rounded-2xl p-4 text-center">
+          {stats.map(({ value, label, icon: Icon }) =>
+          <div key={label} className="bg-card rounded-2xl p-4 text-center">
               <Icon className="w-5 h-5 text-foreground mx-auto mb-2" strokeWidth={1.5} />
               <p className="text-xl font-bold text-foreground">
                 {value}
               </p>
               <p className="text-[11px] text-muted-foreground mt-0.5">{label}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -138,8 +138,8 @@ const Index = () => {
       <button className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-accent text-accent-foreground shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <MessageSquare className="w-6 h-6" />
       </button>
-    </div>
-  );
+    </div>);
+
 };
 
 export default Index;
