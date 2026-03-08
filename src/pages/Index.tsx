@@ -5,10 +5,14 @@ import heroBg from "@/assets/hero-bg.jpg";
 import logoBadge from "@/assets/logo-badge.png";
 import SplashScreen from "@/components/SplashScreen";
 
+const PHONE = "+905309223424";
+const WA_LINK = `https://wa.me/${PHONE}`;
+const TEL_LINK = `tel:${PHONE}`;
+
 const actions = [
-{ icon: Phone, label: "Ara" },
-{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj" },
-{ icon: Package, label: "Kargo" },
+{ icon: Phone, label: "Ara", href: TEL_LINK },
+{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj", href: WA_LINK },
+{ icon: Package, label: "Kargo", href: WA_LINK },
 { icon: Share2, label: "Paylaş" }];
 
 
