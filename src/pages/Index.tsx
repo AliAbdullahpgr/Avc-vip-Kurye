@@ -11,37 +11,37 @@ const WA_LINK = `https://wa.me/${PHONE}`;
 const TEL_LINK = `tel:${PHONE}`;
 
 const actions = [
-  { icon: Phone, label: "Ara", href: TEL_LINK },
-  { icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj", href: WA_LINK },
-  { icon: Package, label: "Kargo", href: WA_LINK },
-  { icon: Share2, label: "Paylaş" },
-];
+{ icon: Phone, label: "Ara", href: TEL_LINK },
+{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj", href: WA_LINK },
+{ icon: Package, label: "Kargo", href: WA_LINK },
+{ icon: Share2, label: "Paylaş" }];
+
 
 const stats = [
-  { value: "98%", label: "Zamanında", icon: Clock },
-  { value: "24/7", label: "Hizmet", icon: Star },
-  { value: "5K+", label: "Teslimat", icon: Package },
-];
+{ value: "98%", label: "Zamanında", icon: Clock },
+{ value: "24/7", label: "Hizmet", icon: Star },
+{ value: "5K+", label: "Teslimat", icon: Package }];
+
 
 const services = [
-  { icon: Truck, title: "Moto Kurye", desc: "İstanbul içi hızlı teslimat" },
-  { icon: Package, title: "Kargo Gönderim", desc: "Şehirler arası güvenli kargo" },
-  { icon: Zap, title: "Acil Kurye", desc: "1 saat içinde teslim garantisi" },
-  { icon: Shield, title: "Sigortalı Taşıma", desc: "Değerli eşyalarınız güvende" },
-];
+{ icon: Truck, title: "Moto Kurye", desc: "İstanbul içi hızlı teslimat" },
+{ icon: Package, title: "Kargo Gönderim", desc: "Şehirler arası güvenli kargo" },
+{ icon: Zap, title: "Acil Kurye", desc: "1 saat içinde teslim garantisi" },
+{ icon: Shield, title: "Sigortalı Taşıma", desc: "Değerli eşyalarınız güvende" }];
+
 
 const reviews = [
-  { name: "Ahmet Y.", text: "Çok hızlı ve güvenilir. Her zaman zamanında teslim ediyorlar.", rating: 5 },
-  { name: "Elif K.", text: "Kargolarım her zaman sağlam ulaşıyor. Teşekkürler!", rating: 5 },
-  { name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Tavsiye ederim.", rating: 5 },
-];
+{ name: "Ahmet Y.", text: "Çok hızlı ve güvenilir. Her zaman zamanında teslim ediyorlar.", rating: 5 },
+{ name: "Elif K.", text: "Kargolarım her zaman sağlam ulaşıyor. Teşekkürler!", rating: 5 },
+{ name: "Murat D.", text: "7/24 ulaşılabilir olmaları büyük avantaj. Tavsiye ederim.", rating: 5 }];
+
 
 const faqs = [
-  { q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "İstanbul'un tüm ilçelerine ve şehirler arası kargo hizmeti sunuyoruz." },
-  { q: "Teslimat süresi ne kadar?", a: "İstanbul içi teslimatlar ortalama 1-3 saat, acil kuryede 1 saat içinde teslim edilir." },
-  { q: "Ödeme nasıl yapılır?", a: "Nakit, havale/EFT ve kapıda ödeme seçenekleri mevcuttur." },
-  { q: "Sigorta kapsamı nedir?", a: "Tüm gönderileriniz taşıma sigortası kapsamında güvence altındadır." },
-];
+{ q: "Hangi bölgelere teslimat yapıyorsunuz?", a: "İstanbul'un tüm ilçelerine ve şehirler arası kargo hizmeti sunuyoruz." },
+{ q: "Teslimat süresi ne kadar?", a: "İstanbul içi teslimatlar ortalama 1-3 saat, acil kuryede 1 saat içinde teslim edilir." },
+{ q: "Ödeme nasıl yapılır?", a: "Nakit, havale/EFT ve kapıda ödeme seçenekleri mevcuttur." },
+{ q: "Sigorta kapsamı nedir?", a: "Tüm gönderileriniz taşıma sigortası kapsamında güvence altındadır." }];
+
 
 const Index = () => {
   const [showSplash, setShowSplash] = useState(true);
@@ -56,7 +56,7 @@ const Index = () => {
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-hidden">
       {/* Top Bar */}
       <header className="relative z-20 flex items-center justify-between px-5 pt-5 pb-3">
-        <img src={avcivipLogo} alt="Avcıvip Kurye" className="h-14 object-contain" />
+        <img alt="Avcıvip Kurye" className="h-14 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
         <button className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-5 h-5" />
         </button>
@@ -111,14 +111,14 @@ const Index = () => {
               <Wrapper
                 key={label}
                 {...wrapperProps as any}
-                className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95"
-              >
+                className="flex flex-col items-center gap-2.5 py-4 rounded-2xl border border-border bg-background hover:border-primary/50 transition-all active:scale-95">
+                
                 <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${label === 'Mesaj' ? 'bg-[#25D366]/10 text-[#25D366]' : 'bg-card text-foreground'}`}>
                   <Icon className="w-5 h-5" strokeWidth={1.8} />
                 </div>
                 <span className="text-[11px] font-medium text-foreground">{label}</span>
-              </Wrapper>
-            );
+              </Wrapper>);
+
           })}
         </div>
       </div>
@@ -126,13 +126,13 @@ const Index = () => {
       {/* Stats Row */}
       <div className="px-5 pb-6">
         <div className="grid grid-cols-3 gap-2.5">
-          {stats.map(({ value, label, icon: Icon }) => (
-            <div key={label} className="bg-card rounded-2xl p-4 text-center">
+          {stats.map(({ value, label, icon: Icon }) =>
+          <div key={label} className="bg-card rounded-2xl p-4 text-center">
               <Icon className="w-5 h-5 text-foreground mx-auto mb-2" strokeWidth={1.5} />
               <p className="text-xl font-bold text-foreground">{value}</p>
               <p className="text-[11px] text-muted-foreground mt-0.5">{label}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -156,15 +156,15 @@ const Index = () => {
       <div className="px-5 pb-6">
         <h2 className="text-lg font-bold text-foreground mb-4">Hizmetlerimiz</h2>
         <div className="grid grid-cols-2 gap-2.5">
-          {services.map(({ icon: Icon, title, desc }) => (
-            <div key={title} className="bg-card rounded-2xl p-4 border border-border hover:border-primary/30 transition-colors">
+          {services.map(({ icon: Icon, title, desc }) =>
+          <div key={title} className="bg-card rounded-2xl p-4 border border-border hover:border-primary/30 transition-colors">
               <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center mb-3">
                 <Icon className="w-5 h-5 text-primary" strokeWidth={1.8} />
               </div>
               <p className="text-sm font-semibold text-foreground mb-1">{title}</p>
               <p className="text-[11px] text-muted-foreground leading-relaxed">{desc}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -173,11 +173,11 @@ const Index = () => {
         <h2 className="text-lg font-bold text-foreground mb-4">Nasıl Çalışır?</h2>
         <div className="space-y-3">
           {[
-            { step: "1", title: "WhatsApp'tan Yazın", desc: "Gönderinizin detaylarını iletin" },
-            { step: "2", title: "Kuryemiz Gelsin", desc: "En yakın kuryemiz adresinize gelir" },
-            { step: "3", title: "Teslim Edilsin", desc: "Gönderiniz güvenle yerine ulaşır" },
-          ].map(({ step, title, desc }) => (
-            <div key={step} className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border">
+          { step: "1", title: "WhatsApp'tan Yazın", desc: "Gönderinizin detaylarını iletin" },
+          { step: "2", title: "Kuryemiz Gelsin", desc: "En yakın kuryemiz adresinize gelir" },
+          { step: "3", title: "Teslim Edilsin", desc: "Gönderiniz güvenle yerine ulaşır" }].
+          map(({ step, title, desc }) =>
+          <div key={step} className="flex items-start gap-4 bg-card rounded-2xl p-4 border border-border">
               <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center flex-shrink-0">
                 <span className="text-sm font-bold text-primary-foreground">{step}</span>
               </div>
@@ -186,7 +186,7 @@ const Index = () => {
                 <p className="text-[11px] text-muted-foreground mt-0.5">{desc}</p>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -194,8 +194,8 @@ const Index = () => {
       <div className="px-5 pb-6">
         <h2 className="text-lg font-bold text-foreground mb-4">Müşteri Yorumları</h2>
         <div className="space-y-2.5">
-          {reviews.map(({ name, text, rating }) => (
-            <div key={name} className="bg-card rounded-2xl p-4 border border-border">
+          {reviews.map(({ name, text, rating }) =>
+          <div key={name} className="bg-card rounded-2xl p-4 border border-border">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
                   <span className="text-xs font-bold text-primary">{name[0]}</span>
@@ -203,15 +203,15 @@ const Index = () => {
                 <div>
                   <p className="text-sm font-semibold text-foreground">{name}</p>
                   <div className="flex gap-0.5">
-                    {Array.from({ length: rating }).map((_, i) => (
-                      <Star key={i} className="w-3 h-3 fill-primary text-primary" />
-                    ))}
+                    {Array.from({ length: rating }).map((_, i) =>
+                  <Star key={i} className="w-3 h-3 fill-primary text-primary" />
+                  )}
                   </div>
                 </div>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">{text}</p>
             </div>
-          ))}
+          )}
         </div>
       </div>
 
@@ -219,23 +219,23 @@ const Index = () => {
       <div className="px-5 pb-6">
         <h2 className="text-lg font-bold text-foreground mb-4">Sık Sorulan Sorular</h2>
         <div className="space-y-2">
-          {faqs.map(({ q, a }, i) => (
-            <button
-              key={i}
-              onClick={() => setOpenFaq(openFaq === i ? null : i)}
-              className="w-full text-left bg-card rounded-2xl border border-border overflow-hidden transition-colors hover:border-primary/30"
-            >
+          {faqs.map(({ q, a }, i) =>
+          <button
+            key={i}
+            onClick={() => setOpenFaq(openFaq === i ? null : i)}
+            className="w-full text-left bg-card rounded-2xl border border-border overflow-hidden transition-colors hover:border-primary/30">
+            
               <div className="flex items-center justify-between p-4">
                 <p className="text-sm font-medium text-foreground pr-4">{q}</p>
                 <ChevronRight className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform ${openFaq === i ? 'rotate-90' : ''}`} />
               </div>
-              {openFaq === i && (
-                <div className="px-4 pb-4">
+              {openFaq === i &&
+            <div className="px-4 pb-4">
                   <p className="text-xs text-muted-foreground leading-relaxed">{a}</p>
                 </div>
-              )}
+            }
             </button>
-          ))}
+          )}
         </div>
       </div>
 
@@ -271,8 +271,8 @@ const Index = () => {
       <a href={WA_LINK} target="_blank" rel="noopener noreferrer" className="fixed bottom-6 right-6 w-14 h-14 rounded-2xl bg-[#25D366] text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all flex items-center justify-center">
         <WhatsAppIcon className="w-7 h-7" />
       </a>
-    </div>
-  );
+    </div>);
+
 };
 
 export default Index;
