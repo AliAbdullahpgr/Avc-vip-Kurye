@@ -7,7 +7,7 @@ import SplashScreen from "@/components/SplashScreen";
 
 const actions = [
 { icon: Phone, label: "Ara" },
-{ icon: MessageCircle, label: "Mesaj" },
+{ icon: () => <WhatsAppIcon className="w-5 h-5" />, label: "Mesaj" },
 { icon: Package, label: "Kargo" },
 { icon: Share2, label: "Paylaş" }];
 
