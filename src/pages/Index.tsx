@@ -71,7 +71,7 @@ const Index = () => {
     <div className="min-h-screen bg-background w-full max-w-md mx-auto relative overflow-x-hidden">
       {/* Top Bar */}
       <header className="sticky top-0 z-20 flex items-center justify-between px-5 py-2.5 bg-background/95 backdrop-blur-sm border-b border-border/50">
-        <img alt="Avcıvip Kurye" className="h-9 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
+        <img alt="Avcıvip Kurye" className="h-12 object-contain" src="/lovable-uploads/bd02356a-ac37-42ec-a100-abf8ceef8f33.png" />
         <button className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors">
           <Menu className="w-4 h-4" />
         </button>
