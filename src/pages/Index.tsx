@@ -158,8 +158,8 @@ const Index = () => {
         <div className="grid grid-cols-1 gap-3">
           {services.map(({ icon: Icon, title, desc }) =>
           <div key={title} className="bg-card rounded-2xl p-5 border border-border hover:border-primary/30 transition-colors">
-              <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                <Icon className="w-6 h-6 text-primary" strokeWidth={1.8} />
+              <div className="w-12 h-12 rounded-xl flex items-center justify-center">
+                <Icon className="w-6 h-6 text-foreground" strokeWidth={1.8} />
               </div>
               <p className="text-base font-bold text-foreground mb-1.5">{title}</p>
               <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
